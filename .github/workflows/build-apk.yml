@@ -1,0 +1,85 @@
+
+name: Build and publish Notis APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'android/**'
+      - 'version.json'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Check project files
+        run: |
+          test -f version.json
+          test -f android/settings.gradle || test -f android/settings.gradle.kts
+          test -d android/app
+          echo "Project files verified."
+
+      - name: Read app version
+        id: ver
+        run: |
+          VERSION=$(python3 -c "import json; print(json.load(open('version.json'))['version'])")
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Generate Gradle wrapper
+        working-directory: android
+        run: gradle wrapper --gradle-version 8.7
+
+      - name: Restore signing key
+        env:
+          KEYSTORE_B64: ${{ secrets.NOTIS_KEYSTORE_B64 }}
+        run: |
+          test -n "$KEYSTORE_B64"
+          echo "$KEYSTORE_B64" | base64 -d > android/app/release.keystore
+          test -s android/app/release.keystore
+
+      - name: Build signed APK
+        working-directory: android
+        env:
+          NOTIS_KEYSTORE_FILE: release.keystore
+          NOTIS_STORE_PASSWORD: ${{ secrets.NOTIS_STORE_PASSWORD }}
+          NOTIS_KEY_ALIAS: ${{ secrets.NOTIS_KEY_ALIAS }}
+          NOTIS_KEY_PASSWORD: ${{ secrets.NOTIS_KEY_PASSWORD }}
+        run: |
+          ./gradlew assembleRelease --no-daemon
+
+      - name: Verify APK
+        run: |
+          test -s android/app/build/outputs/apk/release/app-release.apk
+
+      - name: Prepare APK
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk \
+            "Notis-${{ steps.ver.outputs.version }}.apk"
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.ver.outputs.version }}
+          name: Notis ${{ steps.ver.outputs.version }}
+          files: Notis-${{ steps.ver.outputs.version }}.apk
+          fail_on_unmatched_files: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
