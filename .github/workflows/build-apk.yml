@@ -18,7 +18,13 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
+      - name: Extract Notis ZIP
+        run: |
+          unzip -o Notis_APK_Phase1.zip -d .
+          test -d android
+          test -f version.json
+          test -d LICENSES
+          echo "Extraction successful"
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
