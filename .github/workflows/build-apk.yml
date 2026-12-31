@@ -7,7 +7,7 @@ on:
     paths:
       - 'android/**'
       - 'version.json'
-
+      - 'Notis_APK_Phase1.zip'
 permissions:
   contents: write
 
