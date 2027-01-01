@@ -1,4 +1,3 @@
-
 name: Build and publish Notis APK
 
 on:
@@ -8,6 +7,7 @@ on:
       - 'android/**'
       - 'version.json'
       - 'Notis_APK_Phase1.zip'
+
 permissions:
   contents: write
 
@@ -28,11 +28,36 @@ jobs:
           test -d LICENSES
           echo "Extraction successful"
 
+      - name: Enable BuildConfig
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          p = Path("android/app/build.gradle")
+          s = p.read_text()
+
+          marker = "    compileSdk 34\n"
+
+          if "buildConfig true" not in s:
+              if marker not in s:
+                  raise SystemExit("ERROR: compileSdk 34 not found")
+
+              s = s.replace(
+                  marker,
+                  marker + "\n    buildFeatures {\n        buildConfig true\n    }\n",
+                  1
+              )
+              p.write_text(s)
+
+          print("BuildConfig enabled successfully")
+          PY
+
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
+
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
@@ -42,6 +67,7 @@ jobs:
         run: |
           test -f version.json
           test -f android/settings.gradle || test -f android/settings.gradle.kts
+          test -f android/app/build.gradle
           test -d android/app
           echo "Project files verified."
 
