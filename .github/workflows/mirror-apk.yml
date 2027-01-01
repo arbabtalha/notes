@@ -1,0 +1,44 @@
+name: Mirror APK to artifact branch
+
+# Helper workflow: copies an APK from a GitHub Release into the
+# `apk-artifact` branch so it can be fetched through the contents API
+# (e.g. for verification in environments where release-asset hosts are
+# blocked). It never runs on its own; trigger it manually with a tag.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag whose APK should be mirrored (e.g. v1.0.2)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download APK from release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download "${{ inputs.tag }}" \
+            --repo "$GITHUB_REPOSITORY" --pattern '*.apk' --dir apkout
+          ls -la apkout
+
+      - name: Push to apk-artifact branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd apkout
+          git init -q -b apk-artifact
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git add -A
+          git commit -qm "APK mirror of ${{ inputs.tag }}"
+          git push -q --force \
+            "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
+            apk-artifact
+          echo "Mirrored APK of ${{ inputs.tag }} to apk-artifact branch"

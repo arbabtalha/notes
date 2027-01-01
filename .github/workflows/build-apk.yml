@@ -117,3 +117,23 @@ jobs:
           fail_on_unmatched_files: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # Keeps a copy of the latest APK on the apk-artifact branch so it can be
+      # fetched through the contents API (useful where release-asset hosts are
+      # blocked, e.g. sandboxed CI jobs verifying the artifact).
+      - name: Mirror APK to apk-artifact branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p mirror
+          cp "Notis-${{ steps.ver.outputs.version }}.apk" mirror/
+          cd mirror
+          git init -q -b apk-artifact
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git add -A
+          git commit -qm "APK mirror of v${{ steps.ver.outputs.version }} from run ${{ github.run_id }}"
+          git push -q --force \
+            "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
+            apk-artifact
+          echo "Mirrored Notis-${{ steps.ver.outputs.version }}.apk to apk-artifact"

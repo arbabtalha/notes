@@ -49,6 +49,22 @@ disk still works too.
 GitHub Pages is configured to publish the **default branch (`main`) at `/`**.
 Push to `main` and the site rebuilds automatically — no build step, no dependencies.
 
+## Notis Android app (APK)
+
+The same app ships as a signed Android APK (Android 8.1 / API 27 and newer).
+
+- **Download:** https://github.com/arbabtalha/notes/releases/latest — grab
+  `Notis-<version>.apk` from the newest release, open it on the phone, and
+  allow installing from that source if Android asks.
+- **Updates:** the app checks this repo's `version.json` when online and shows
+  a red dot in Settings → About when a newer release exists.
+- **Crash reports:** if the app ever closes unexpectedly, the next launch
+  offers a "Share report" button (a copy is also saved at
+  `Android/data/com.arbabtalha.notis/files/crash_last.txt`). Share that text
+  with an issue to get the exact cause fixed fast.
+- Build pipeline: `.github/workflows/build-apk.yml` builds and signs the APK
+  from `Notis_APK_Phase1.zip` on every push that touches it.
+
 ## Data & privacy
 
 Notes, lists, drawings, images and voice memos live in the browser's IndexedDB
