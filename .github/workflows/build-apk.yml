@@ -97,7 +97,37 @@ jobs:
           NOTIS_KEY_ALIAS: ${{ secrets.NOTIS_KEY_ALIAS }}
           NOTIS_KEY_PASSWORD: ${{ secrets.NOTIS_KEY_PASSWORD }}
         run: |
-          ./gradlew assembleRelease --no-daemon
+          if ./gradlew assembleRelease --no-daemon > /tmp/gradle-build.log 2>&1; then
+            echo "BUILD OK"
+          else
+            echo "BUILD FAILED - last 120 log lines:"
+            tail -120 /tmp/gradle-build.log || true
+            cp /tmp/gradle-build.log /tmp/gradle-tail.log || true
+            exit 1
+          fi
+
+      # Gradle failure details, parked on a branch so they stay readable even
+      # where the Actions log host is unreachable.
+      - name: Park build log on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -s /tmp/gradle-build.log ]; then
+            mkdir -p logdir
+            cp /tmp/gradle-build.log "logdir/gradle-${{ github.run_id }}.log"
+            tail -200 /tmp/gradle-build.log > "logdir/gradle-${{ github.run_id }}-tail.txt"
+            cd logdir
+            git init -q -b apk-artifact-logs
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git config user.name "github-actions[bot]"
+            git add -A
+            git commit -qm "gradle log for run ${{ github.run_id }} (branch ${{ github.ref_name }})"
+            git push -q --force \
+              "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
+              apk-artifact-logs
+            echo "Gradle log parked on apk-artifact-logs"
+          fi
 
       - name: Verify APK
         run: |

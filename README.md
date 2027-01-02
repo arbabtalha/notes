@@ -52,6 +52,12 @@ Push to `main` and the site rebuilds automatically — no build step, no depende
 ## Notis Android app (APK)
 
 The same app ships as a signed Android APK (Android 8.1 / API 27 and newer).
+Newer Android versions (9, 10, 11, 12, 13, 14+) are supported by the same
+build: the app uses only stable framework APIs (WebView, AccountManager) with
+no version-specific code paths, and every network/UI call is guarded so a
+missing feature degrades to a message instead of a crash. The JavaScript
+engine is kept parseable by the older WebView versions that Android 8.1
+phones ship with, which also keeps it fast on new ones.
 
 - **Download:** https://github.com/arbabtalha/notes/releases/latest — grab
   `Notis-<version>.apk` from the newest release, open it on the phone, and
