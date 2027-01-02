@@ -337,6 +337,71 @@ p { margin: 0; }
 .zoom-label { font-variant-numeric: tabular-nums; }
 @media (max-width: 360px) { .dock-pill .icon-btn { width: 40px; } .fab { width: 56px; height: 56px; } }
 
+
+  /* ---- Daily Account (v1.1.0) ---- */
+  .acct-summary { display: grid; gap: 10px; }
+  .acct-date { font-size: 13px; color: var(--muted); padding: 0 4px; }
+  .acct-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .acct-stat { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 12px; min-width: 0; }
+  .acct-stat .k { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+  .acct-stat .v { font-size: 16px; font-weight: 600; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .acct-stat.in .v { color: var(--accent); }
+  .acct-stat.out .v { color: var(--danger); }
+  .acct-target { display: flex; align-items: center; gap: 10px; }
+  .acct-target .grow { flex: 1; min-width: 0; }
+  .acct-bar { height: 8px; border-radius: 999px; background: var(--bg-muted); overflow: hidden; margin-top: 6px; }
+  .acct-bar > i { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
+  .acct-debt { font-size: 13px; color: var(--warn-text); display: flex; align-items: center; gap: 6px; padding: 0 4px; }
+  .acct-ranges { display: flex; gap: 8px; flex-wrap: wrap; padding: 0 4px; }
+  .acct-graph-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; }
+  .acct-graph-wrap canvas { width: 100%; height: 180px; display: block; }
+  .acct-graph-hint { font-size: 12px; color: var(--muted); margin-top: 8px; }
+  .acct-day { padding: 14px 4px 4px; font-size: 13px; color: var(--muted); }
+  .acct-row { display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: var(--surface); border: 1px solid var(--border); border-top: 0; }
+  .acct-row:first-child { border-top: 1px solid var(--border); border-radius: var(--radius) var(--radius) 0 0; }
+  .acct-row:last-child { border-radius: 0 0 var(--radius) var(--radius); }
+  .acct-row:only-child { border-radius: var(--radius); }
+  .acct-row .ico { flex: none; color: var(--muted); }
+  .acct-row.in .ico { color: var(--accent); }
+  .acct-row.out .ico { color: var(--danger); }
+  .acct-row.debt .ico { color: var(--warn-text); }
+  .acct-row .mid { flex: 1; min-width: 0; }
+  .acct-row .t { font-size: 15px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .acct-row .s { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+  .acct-row .amt { font-size: 15px; font-weight: 600; white-space: nowrap; }
+  .acct-row.in .amt { color: var(--accent); }
+  .acct-row.out .amt { color: var(--danger); }
+  .acct-row.debt .amt { color: var(--warn-text); }
+  .acct-addbar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 4px 0 16px; }
+  .acct-form { display: grid; gap: 14px; }
+  .acct-kinds { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .acct-kinds .chip { justify-content: center; }
+  .acct-items { display: grid; gap: 8px; }
+  .acct-item { display: grid; grid-template-columns: minmax(0, 1fr) 56px 84px 36px; gap: 6px; align-items: center; }
+  .acct-item input { min-width: 0; }
+  .acct-total { display: flex; justify-content: space-between; font-size: 14px; color: var(--muted); }
+  .acct-total b { color: var(--text); }
+  .acct-field { display: grid; gap: 6px; font-size: 13px; color: var(--muted); }
+  .acct-field input, .acct-field textarea, .acct-field select { font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
+  .acct-field textarea { min-height: 60px; resize: vertical; }
+  .acct-money { display: flex; align-items: baseline; gap: 8px; }
+  .acct-money input { flex: 1; min-width: 0; font-size: 18px; }
+  .acct-money .cur { font-size: 14px; color: var(--muted); flex: none; }
+  [dir='rtl'] .acct-money, [dir='rtl'] .acct-total { direction: ltr; }
+</style>
+<style id="apk-fonts">
+@font-face { font-family: 'NotoNastaliqUrdu'; src: url('fonts/NotoNastaliqUrdu-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+html[lang="ur"], html[lang="ur"] body { font-family: 'NotoNastaliqUrdu', serif !important; font-size: 18px; }
+html[lang="ur"] .setting-label, html[lang="ur"] h1, html[lang="ur"] h2, html[lang="ur"] .topbar-title { line-height: 1.9; }
+html[lang="en"], html[lang="en"] body { font-family: 'Times New Roman', 'Noto Serif', serif !important; font-size: 17px; }
+html[dir="rtl"] .icon-dir, html[dir="rtl"] [data-testid="menu-btn"], html[dir="rtl"] .back-btn { transform: scaleX(-1); }
+.apk-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #d93025; margin-left: 8px; cursor: pointer; vertical-align: middle; border: 0; padding: 0; }
+html[dir="rtl"] .apk-dot { margin-left: 0; margin-right: 8px; }
+.apk-update-dialog { position: fixed; inset: 0; background: rgba(0,0,0,.5); display: grid; place-items: center; z-index: 10000; padding: 24px; }
+.apk-update-card { background: var(--surface, #fff); color: var(--text, #111); border-radius: 16px; padding: 24px; max-width: 340px; width: 100%; box-shadow: 0 12px 32px rgba(0,0,0,.2); }
+.apk-update-card h2 { margin: 0 0 8px; font-size: 20px; }
+.apk-update-card p { margin: 0 0 20px; opacity: .8; line-height: 1.5; }
+.apk-update-actions { display: flex; gap: 10px; justify-content: flex-end; }
 </style>
 </head>
 <body>
@@ -346,11 +411,18 @@ p { margin: 0; }
 <script>
 (function () {
   var shown = false;
+  window.addEventListener('error', function (ev) {
+    fail((ev && (ev.message || (ev.error && ev.error.message))) || 'error');
+  });
+  window.addEventListener('unhandledrejection', function (ev) {
+    fail((ev && ev.reason && (ev.reason.message || String(ev.reason))) || 'promise error');
+  });
   function fail(msg) {
     if (window.__notisBooted || shown) return;
     var b = document.getElementById('boot');
     if (!b) return;
     shown = true;
+    try { window.__notisLastError = String(msg || ''); } catch (e) { }
     b.textContent = '';
     var card = document.createElement('div'); card.className = 'boot-card';
     var h = document.createElement('h1'); h.textContent = 'Notis could not start';
@@ -367,6 +439,7 @@ p { margin: 0; }
 </script>
 <script>
 "use strict";
+function __nn(v, d) { return (v !== null && v !== undefined) ? v : d; }
 (function () {
 // ---- icons-data.js ----
 // Generated by scripts/gen-icons.mjs from Phosphor Icons (MIT license, phosphoricons.com).
@@ -491,23 +564,49 @@ function h(tag, attrs, ...children) {
     return el;
 }
 const SVG_NS = 'http://www.w3.org/2000/svg';
+const FEATHER_ICONS = {"note-pencil": "<path d=\"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z\"/><polyline points=\"14 2 14 8 20 8\"/><line x1=\"12\" y1=\"18\" x2=\"12\" y2=\"12\"/><line x1=\"9\" y1=\"15\" x2=\"15\" y2=\"15\"/>", "note": "<path d=\"M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z\"/><path d=\"M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z\"/>", "list-checks": "<polyline points=\"9 11 12 14 22 4\"/><path d=\"M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11\"/>", "pencil-simple-line": "<path d=\"M12 20h9\"/><path d=\"M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z\"/>", "microphone": "<path d=\"M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z\"/><path d=\"M19 10v2a7 7 0 0 1-14 0v-2\"/><line x1=\"12\" y1=\"19\" x2=\"12\" y2=\"23\"/><line x1=\"8\" y1=\"23\" x2=\"16\" y2=\"23\"/>", "image": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" ry=\"2\"/><circle cx=\"8.5\" cy=\"8.5\" r=\"1.5\"/><polyline points=\"21 15 16 10 5 21\"/>", "magnifying-glass": "<circle cx=\"11\" cy=\"11\" r=\"8\"/><line x1=\"21\" y1=\"21\" x2=\"16.65\" y2=\"16.65\"/>", "trash": "<polyline points=\"3 6 5 6 21 6\"/><path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"/><line x1=\"10\" y1=\"11\" x2=\"10\" y2=\"17\"/><line x1=\"14\" y1=\"11\" x2=\"14\" y2=\"17\"/>", "download-simple": "<path d=\"M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z\"/><polyline points=\"17 21 17 13 7 13 7 21\"/><polyline points=\"7 3 7 8 15 8\"/>", "gear": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z\"/>", "text-aa": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><line x1=\"2\" y1=\"12\" x2=\"22\" y2=\"12\"/><path d=\"M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z\"/>", "arrow-clockwise": "<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><polyline points=\"17 8 12 3 7 8\"/><line x1=\"12\" y1=\"3\" x2=\"12\" y2=\"15\"/>", "circle:fill": "<circle cx=\"12\" cy=\"12\" r=\"4\"/>", "check-circle:fill": "<path d=\"M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z\"/>",
+    "account-home": "<path d=\"M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/><polyline points=\"9 22 9 12 15 12 15 22\"/>",
+    "income": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><polyline points=\"8 12 12 16 16 12\"/><line x1=\"12\" y1=\"8\" x2=\"12\" y2=\"16\"/>",
+    "expense": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><polyline points=\"16 12 12 8 8 12\"/><line x1=\"12\" y1=\"16\" x2=\"12\" y2=\"8\"/>",
+    "items": "<circle cx=\"9\" cy=\"21\" r=\"1\"/><circle cx=\"20\" cy=\"21\" r=\"1\"/><path d=\"M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6\"/>",
+    "date": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\" ry=\"2\"/><line x1=\"16\" y1=\"2\" x2=\"16\" y2=\"6\"/><line x1=\"8\" y1=\"2\" x2=\"8\" y2=\"6\"/><line x1=\"3\" y1=\"10\" x2=\"21\" y2=\"10\"/>",
+    "note-text": "<path d=\"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z\"/><polyline points=\"14 2 14 8 20 8\"/><line x1=\"16\" y1=\"13\" x2=\"8\" y2=\"13\"/><line x1=\"16\" y1=\"17\" x2=\"8\" y2=\"17\"/><polyline points=\"10 9 9 9 8 9\"/>",
+    "trend": "<polyline points=\"23 6 13.5 15.5 8.5 10.5 1 18\"/><polyline points=\"17 6 23 6 23 12\"/>",
+    "target": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>",
+    "adjust": "<line x1=\"4\" y1=\"21\" x2=\"4\" y2=\"14\"/><line x1=\"4\" y1=\"10\" x2=\"4\" y2=\"3\"/><line x1=\"12\" y1=\"21\" x2=\"12\" y2=\"12\"/><line x1=\"12\" y1=\"8\" x2=\"12\" y2=\"3\"/><line x1=\"20\" y1=\"21\" x2=\"20\" y2=\"16\"/><line x1=\"20\" y1=\"12\" x2=\"20\" y2=\"3\"/><line x1=\"1\" y1=\"14\" x2=\"7\" y2=\"14\"/><line x1=\"9\" y1=\"8\" x2=\"15\" y2=\"8\"/><line x1=\"17\" y1=\"16\" x2=\"23\" y2=\"16\"/>",
+    "debt": "<rect x=\"1\" y=\"4\" width=\"22\" height=\"16\" rx=\"2\" ry=\"2\"/><line x1=\"1\" y1=\"10\" x2=\"23\" y2=\"10\"/>",
+    "currency": "<line x1=\"12\" y1=\"1\" x2=\"12\" y2=\"23\"/><path d=\"M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6\"/>",
+    "graph": "<polyline points=\"22 12 18 12 15 21 9 3 6 12 2 12\"/>",
+    "report": "<polyline points=\"6 9 6 2 18 2 18 9\"/><path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\"/><rect x=\"6\" y=\"14\" width=\"12\" height=\"8\"/>",
+    "sync-now": "<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><polyline points=\"17 8 12 3 7 8\"/><line x1=\"12\" y1=\"3\" x2=\"12\" y2=\"15\"/>",
+    "sync-status": "<path d=\"M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z\"/>"
+};
 function icon(name, size = 20) {
     const svg = document.createElementNS(SVG_NS, 'svg');
-    svg.setAttribute('viewBox', '0 0 256 256');
+    const isFeather = Object.prototype.hasOwnProperty.call(FEATHER_ICONS, name);
+    svg.setAttribute('viewBox', isFeather ? '0 0 24 24' : '0 0 256 256');
     svg.setAttribute('width', String(size));
     svg.setAttribute('height', String(size));
-    svg.setAttribute('fill', 'currentColor');
+    if (isFeather) {
+        svg.setAttribute('fill', 'none');
+        svg.setAttribute('stroke', 'currentColor');
+        svg.setAttribute('stroke-width', '2');
+        svg.setAttribute('stroke-linecap', 'round');
+        svg.setAttribute('stroke-linejoin', 'round');
+    } else {
+        svg.setAttribute('fill', 'currentColor');
+    }
     svg.setAttribute('aria-hidden', 'true');
     svg.setAttribute('focusable', 'false');
     svg.classList.add('ico');
-    svg.innerHTML = ICONS[name] ?? ICONS['note'] ?? '';
+    svg.innerHTML = isFeather ? FEATHER_ICONS[name] : __nn(ICONS[name], __nn(ICONS['note'], ''));
     return svg;
 }
 function iconButton(name, label, onClick, opts = {}) {
     const b = h('button', {
         type: 'button', class: 'icon-btn' + (opts.cls ? ' ' + opts.cls : ''), 'aria-label': label, title: label,
         'data-testid': opts.testid, 'aria-pressed': opts.pressed === undefined ? null : String(opts.pressed), onclick: onClick
-    }, icon(name, opts.size ?? 22));
+    }, icon(name, __nn(opts.size, 22)));
     return b;
 }
 function debounce(fn, ms) {
@@ -549,7 +648,7 @@ function host() {
     return toastHost;
 }
 function toast(message, opts = {}) {
-    const el = h('div', { class: 'toast', 'data-testid': opts.testid ?? 'toast' }, h('span', { text: message }));
+    const el = h('div', { class: 'toast', 'data-testid': __nn(opts.testid, 'toast') }, h('span', { text: message }));
     const remove = () => { el.remove(); };
     if (opts.action) {
         const a = opts.action;
@@ -562,9 +661,9 @@ function toast(message, opts = {}) {
     }
     const box = host();
     while (box.children.length >= 3)
-        box.firstElementChild?.remove();
+        if (box.firstElementChild) box.firstElementChild.remove();
     box.appendChild(el);
-    setTimeout(remove, opts.ms ?? (opts.action ? 6000 : 3200));
+    setTimeout(remove, __nn(opts.ms, (opts.action ? 6000 : 3200)));
 }
 function reportError(e) {
     console.error(e);
@@ -582,7 +681,7 @@ function disposeLayer(l) {
         layers.splice(i, 1);
     l.el.remove();
     try {
-        l.onDispose?.();
+        if (l.onDispose) l.onDispose();
     }
     catch (e) {
         console.error(e);
@@ -592,7 +691,7 @@ function disposeLayer(l) {
         try {
             prev.focus({ preventScroll: true });
         }
-        catch { /* ignore */ }
+        catch (__cbe) { /* ignore */ }
     }
 }
 async function closeTop(l) {
@@ -621,7 +720,7 @@ async function closeTop(l) {
         try {
             history.back();
         }
-        catch {
+        catch (__cbe) {
             suppress = Math.max(0, suppress - 1);
             const i = waiters.indexOf(fin);
             if (i >= 0)
@@ -653,10 +752,10 @@ function openLayer(el, opts = {}) {
         history.pushState({ notisLayer: true }, '');
         l.historyEntry = true;
     }
-    catch { /* sandboxed: no back support */ }
+    catch (__cbe) { /* sandboxed: no back support */ }
     layers.push(l);
     if (opts.focus !== false)
-        queueMicrotask(() => focusFirst(el));
+        Promise.resolve().then(() => focusFirst(el));
     return l;
 }
 function layerCount() { return layers.length; }
@@ -671,12 +770,12 @@ async function closeAllLayers() {
 const FOCUSABLE = 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 function focusFirst(root) {
     const pref = root.querySelector('[data-autofocus]');
-    const target = pref ?? root.querySelector('.sheet ' + FOCUSABLE.split(', ').join(', .sheet ')) ?? root.querySelector(FOCUSABLE);
+    const target = __nn(pref, __nn(root.querySelector('.sheet ' + FOCUSABLE.split(', ').join(', .sheet ')), root.querySelector(FOCUSABLE)));
     const fallback = root.querySelector('.sheet, [role=dialog]');
     try {
-        (target ?? fallback ?? root).focus({ preventScroll: true });
+        (__nn(target, __nn(fallback, root))).focus({ preventScroll: true });
     }
-    catch { /* ignore */ }
+    catch (__cbe) { /* ignore */ }
 }
 function installGlobalKeys() {
     window.addEventListener('popstate', () => {
@@ -757,7 +856,7 @@ function sheet(opts) {
             }
         }
     }, it.icon ? icon(it.icon, 20) : null, h('span', { class: 'grow', text: it.label }), it.hint ? h('span', { class: 'hint', text: it.hint }) : null)));
-    const root = h('div', { class: 'layer', 'data-testid': opts.testid ?? 'sheet' }, h('div', { class: 'scrim', onclick: () => { void layer.close(); } }), h('div', { class: 'sheet', role: 'dialog', 'aria-modal': 'true', 'aria-label': opts.title ?? 'Menu' }, h('div', { class: 'grabber', 'aria-hidden': 'true' }), opts.title ? h('h2', { class: 'sheet-title', text: opts.title }) : null, list));
+    const root = h('div', { class: 'layer', 'data-testid': __nn(opts.testid, 'sheet') }, h('div', { class: 'scrim', onclick: () => { void layer.close(); } }), h('div', { class: 'sheet', role: 'dialog', 'aria-modal': 'true', 'aria-label': __nn(opts.title, 'Menu') }, h('div', { class: 'grabber', 'aria-hidden': 'true' }), opts.title ? h('h2', { class: 'sheet-title', text: opts.title }) : null, list));
     layer = openLayer(root);
     return layer;
 }
@@ -779,7 +878,7 @@ function dialog(opts) {
             await layer.close();
         }
     }, a.label));
-    const root = h('div', { class: 'layer', 'data-testid': opts.testid ?? 'dialog' }, h('div', { class: 'scrim', onclick: () => { void layer.close(); } }), h('div', { class: 'sheet dialog', role: 'dialog', 'aria-modal': 'true', 'aria-label': opts.title }, h('div', { class: 'grabber', 'aria-hidden': 'true' }), h('h2', { class: 'sheet-title', text: opts.title }), opts.body ? h('div', { class: 'dialog-body' }, opts.body) : null, h('div', { class: 'dialog-actions' }, actionEls)));
+    const root = h('div', { class: 'layer', 'data-testid': __nn(opts.testid, 'dialog') }, h('div', { class: 'scrim', onclick: () => { void layer.close(); } }), h('div', { class: 'sheet dialog', role: 'dialog', 'aria-modal': 'true', 'aria-label': opts.title }, h('div', { class: 'grabber', 'aria-hidden': 'true' }), h('h2', { class: 'sheet-title', text: opts.title }), opts.body ? h('div', { class: 'dialog-body' }, opts.body) : null, h('div', { class: 'dialog-actions' }, actionEls)));
     layer = openLayer(root, { onDispose: opts.onDispose });
     return layer;
 }
@@ -788,7 +887,7 @@ function confirmDialog(opts) {
         let answered = false;
         dialog({
             title: opts.title,
-            testid: opts.testid ?? 'confirm-dialog',
+            testid: __nn(opts.testid, 'confirm-dialog'),
             body: h('p', { class: 'muted', text: opts.message }),
             actions: [
                 { label: 'Cancel', testid: 'confirm-cancel', run: () => { answered = true; resolve(false); } },
@@ -801,17 +900,22 @@ function confirmDialog(opts) {
 }
 
 // ---- db.js ----
-const STORES = ['notes', 'labels', 'attachments', 'meta'];
+const STORES = ['notes', 'labels', 'attachments', 'meta', 'accountEntries'];
 const DB_NAME = 'notis';
-const DB_VERSION = 1;
+const DB_VERSION = 2;
 function keyPathOf(store) {
     return store === 'meta' ? 'key' : 'id';
+    // accountEntries uses the default keyPath 'id'
+
 }
 class MemoryStorage {
-    persistent = false;
-    data = {
-        notes: new Map(), labels: new Map(), attachments: new Map(), meta: new Map()
-    };
+    constructor() {
+        this.persistent = false;
+        this.data = {
+            notes: new Map(), labels: new Map(), attachments: new Map(), meta: new Map(),
+            accountEntries: new Map()
+        };
+    }
     async getAll(store) {
         return [...this.data[store].values()];
     }
@@ -836,20 +940,19 @@ class MemoryStorage {
 function req(r) {
     return new Promise((resolve, reject) => {
         r.onsuccess = () => resolve(r.result);
-        r.onerror = () => reject(r.error ?? new Error('IndexedDB request failed'));
+        r.onerror = () => reject(__nn(r.error, new Error('IndexedDB request failed')));
     });
 }
 function txDone(tx) {
     return new Promise((resolve, reject) => {
         tx.oncomplete = () => resolve();
-        tx.onerror = () => reject(tx.error ?? new Error('IndexedDB transaction failed'));
-        tx.onabort = () => reject(tx.error ?? new Error('IndexedDB transaction aborted'));
+        tx.onerror = () => reject(__nn(tx.error, new Error('IndexedDB transaction failed')));
+        tx.onabort = () => reject(__nn(tx.error, new Error('IndexedDB transaction aborted')));
     });
 }
 class IdbStorage {
-    db;
-    persistent = true;
     constructor(db) {
+        this.persistent = true;
         this.db = db;
         db.onversionchange = () => { db.close(); };
     }
@@ -893,7 +996,7 @@ class IdbStorage {
             };
             r.onerror = () => { clearTimeout(timer); if (!settled) {
                 settled = true;
-                reject(r.error ?? new Error('IndexedDB open failed'));
+                reject(__nn(r.error, new Error('IndexedDB open failed')));
             } };
             r.onblocked = () => { clearTimeout(timer); if (!settled) {
                 settled = true;
@@ -955,7 +1058,7 @@ function uid() {
         if (c && typeof c.randomUUID === 'function')
             return c.randomUUID();
     }
-    catch { /* fall through */ }
+    catch (__cbe) { /* fall through */ }
     counter += 1;
     return 'id-' + Date.now().toString(36) + '-' + counter.toString(36) + '-' + Math.random().toString(36).slice(2, 10);
 }
@@ -1005,7 +1108,7 @@ function searchNotes(notes, labels, attachments, query, filters) {
         if (!matchesTypes(n, attachments, filters.types))
             continue;
         if (tokens.length) {
-            const labelNames = n.labelIds.map((id) => labels.get(id)?.name ?? '').join(' ');
+            const labelNames = n.labelIds.map((id) => __nn((labels.get(id) || {}).name, '')).join(' ');
             const hay = normalize(noteText(n) + '\n' + labelNames);
             if (!tokens.every((t) => hay.includes(t)))
                 continue;
@@ -1024,7 +1127,7 @@ function matchesTypes(n, attachments, types) {
             return false;
         if (t === 'images' || t === 'audio' || t === 'drawings') {
             const want = t === 'images' ? 'image' : t === 'audio' ? 'audio' : 'drawing';
-            const found = n.attachmentIds.some((id) => attachments.get(id)?.kind === want);
+            const found = n.attachmentIds.some((id) => (attachments.get(id) || {}).kind === want);
             if (!found)
                 return false;
         }
@@ -1109,7 +1212,7 @@ function dueReminders(notes, now) {
         if (!r.done && !r.notified && r.at <= now)
             out.push(n);
     }
-    return out.sort((a, b) => (a.reminder?.at ?? 0) - (b.reminder?.at ?? 0));
+    return out.sort((a, b) => (__nn((a.reminder || {}).at, 0)) - (__nn((b.reminder || {}).at, 0)));
 }
 function reminderStatus(n, now) {
     const r = n.reminder;
@@ -1204,7 +1307,7 @@ function hashtagAtCaret(text, caret) {
     const m = /(^|\s)#([^\s#]{0,40})$/.exec(upto);
     if (!m)
         return null;
-    const query = m[2] ?? '';
+    const query = __nn(m[2], '');
     return { start: upto.length - query.length - 1, query };
 }
 function colorOrDefault(c) {
@@ -1355,7 +1458,7 @@ function sanitizeAttachment(raw, now = Date.now()) {
     const kind = raw.kind === 'audio' ? 'audio' : raw.kind === 'drawing' ? 'drawing' : raw.kind === 'image' ? 'image' : null;
     if (!kind)
         return null;
-    const drawing = kind === 'drawing' ? sanitizeDrawing(raw.drawing) ?? { aspect: 1.2, strokes: [] } : undefined;
+    const drawing = kind === 'drawing' ? __nn(sanitizeDrawing(raw.drawing), { aspect: 1.2, strokes: [] }) : undefined;
     const blob = raw.blob instanceof Blob ? raw.blob : new Blob([], { type: str(raw.mime, 'application/octet-stream') });
     if (kind !== 'drawing' && !(raw.blob instanceof Blob))
         return null;
@@ -1385,7 +1488,7 @@ function blobToDataUrl(b) {
     return new Promise((resolve, reject) => {
         const r = new FileReader();
         r.onload = () => resolve(String(r.result));
-        r.onerror = () => reject(r.error ?? new Error('Could not read file data'));
+        r.onerror = () => reject(__nn(r.error, new Error('Could not read file data')));
         r.readAsDataURL(b);
     });
 }
@@ -1395,27 +1498,96 @@ async function dataUrlToBlob(u) {
         throw new Error('Bad data URL');
     const mime = m[1] || 'application/octet-stream';
     if (m[2]) {
-        const bin = atob(m[3] ?? '');
+        const bin = atob(__nn(m[3], ''));
         const bytes = new Uint8Array(bin.length);
         for (let i = 0; i < bin.length; i++)
             bytes[i] = bin.charCodeAt(i);
         return new Blob([bytes], { type: mime });
     }
-    return new Blob([decodeURIComponent(m[3] ?? '')], { type: mime });
+    return new Blob([decodeURIComponent(__nn(m[3], ''))], { type: mime });
+}
+
+const ACCOUNT_CURRENCIES = ['PKR', 'USD', 'SAR', 'AED', 'GBP'];
+const DEFAULT_ACCOUNT_SETTINGS = {
+    lastCurrency: 'PKR',
+    targets: { PKR: 0, USD: 0, SAR: 0, AED: 0, GBP: 0 }
+};
+function isAccountCurrency(c) {
+    return ACCOUNT_CURRENCIES.indexOf(c) !== -1;
+}
+function sanitizeAccountSettings(raw) {
+    const s = { lastCurrency: 'PKR', targets: { PKR: 0, USD: 0, SAR: 0, AED: 0, GBP: 0 } };
+    if (!isObj(raw))
+        return s;
+    if (isAccountCurrency(raw.lastCurrency))
+        s.lastCurrency = raw.lastCurrency;
+    for (const c of ACCOUNT_CURRENCIES) {
+        const v = Number(raw.targets && raw.targets[c]);
+        if (isFinite(v) && v >= 0)
+            s.targets[c] = v;
+    }
+    return s;
+}
+function sanitizeAccountEntry(raw, now) {
+    if (!isObj(raw) || typeof raw.id !== 'string' || !raw.id)
+        return null;
+    if (raw.kind !== 'income' && raw.kind !== 'expense' && raw.kind !== 'adjust' && raw.kind !== 'debt')
+        return null;
+    if (!isAccountCurrency(raw.currency))
+        return null;
+    const amount = Number(raw.amount);
+    if (!isFinite(amount) || amount === 0)
+        return null;
+    if (raw.kind !== 'adjust' && amount < 0)
+        return null;
+    if (typeof raw.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(raw.date))
+        return null;
+    const items = [];
+    if (Array.isArray(raw.items)) {
+        for (const it of raw.items) {
+            if (!isObj(it))
+                continue;
+            const qty = Math.floor(Number(it.qty));
+            const price = Number(it.price);
+            if (!isFinite(price) || price < 0)
+                continue;
+            items.push({
+                name: typeof it.name === 'string' ? it.name.slice(0, 120) : '',
+                qty: isFinite(qty) && qty >= 1 ? qty : 1,
+                price: price
+            });
+        }
+    }
+    return {
+        id: raw.id.slice(0, 64),
+        kind: raw.kind,
+        currency: raw.currency,
+        amount: amount,
+        items: items,
+        date: raw.date,
+        note: typeof raw.note === 'string' ? raw.note.slice(0, 500) : '',
+        createdAt: Number(raw.createdAt) || now,
+        updatedAt: Number(raw.updatedAt) || now
+    };
 }
 class Store {
-    notes = new Map();
-    labels = new Map();
-    attachments = new Map();
-    settings = { ...DEFAULT_SETTINGS, recentSearches: [] };
-    storage = new MemoryStorage();
-    persistent = false;
-    storageProblem = '';
-    loadWarnings = [];
-    onError = () => { };
-    subs = new Set();
-    queued = false;
-    urls = new Map();
+    constructor() {
+        this.notes = new Map();
+        this.labels = new Map();
+        this.attachments = new Map();
+        this.accountEntries = new Map();
+        this.accountSettings = sanitizeAccountSettings(null);
+        this.syncState = { byId: {}, tombstones: {}, lastSyncedAt: 0 };
+        this.settings = { ...DEFAULT_SETTINGS, recentSearches: [] };
+        this.storage = new MemoryStorage();
+        this.persistent = false;
+        this.storageProblem = '';
+        this.loadWarnings = [];
+        this.onError = () => { };
+        this.subs = new Set();
+        this.queued = false;
+        this.urls = new Map();
+    }
     subscribe(fn) {
         this.subs.add(fn);
         return () => { this.subs.delete(fn); };
@@ -1424,7 +1596,7 @@ class Store {
         if (this.queued)
             return;
         this.queued = true;
-        queueMicrotask(() => {
+        Promise.resolve().then(() => {
             this.queued = false;
             for (const f of [...this.subs]) {
                 try {
@@ -1446,7 +1618,7 @@ class Store {
         }
         this.storage = opened.storage;
         this.persistent = !opened.fellBack;
-        this.storageProblem = opened.reason ?? '';
+        this.storageProblem = __nn(opened.reason, '');
         const now = clock.now();
         const load = async (name) => {
             try {
@@ -1457,8 +1629,8 @@ class Store {
                 return [];
             }
         };
-        const [notes, labels, atts, meta] = await Promise.all([
-            load('notes'), load('labels'), load('attachments'), load('meta')
+        const [notes, labels, atts, accs, meta] = await Promise.all([
+            load('notes'), load('labels'), load('attachments'), load('accountEntries'), load('meta')
         ]);
         let skipped = 0;
         for (const raw of notes) {
@@ -1484,6 +1656,17 @@ class Store {
         }
         const sRow = meta.find((m) => m && m.key === 'settings');
         this.settings = sanitizeSettings(sRow ? sRow.value : null);
+        for (const raw of accs) {
+            const e = sanitizeAccountEntry(raw, now);
+            if (e)
+                this.accountEntries.set(e.id, e);
+            else
+                skipped++;
+        }
+        const aRow = meta.find((m) => m && m.key === 'accountSettings');
+        this.accountSettings = sanitizeAccountSettings(aRow ? aRow.value : null);
+        const syRow = meta.find((m) => m && m.key === 'syncState');
+        this.syncState = sanitizeSyncState(syRow ? syRow.value : null);
         if (skipped)
             this.loadWarnings.push(skipped + ' damaged records were skipped.');
         // Repair dangling references so the UI never meets a missing label or attachment.
@@ -1524,6 +1707,23 @@ class Store {
         this.notes.set(n.id, n);
         this.emit();
         return this.persist(() => this.storage.put('notes', n), 'the note');
+    }
+    /* ---------- daily account ---------- */
+    saveAccountEntry(e) {
+        e.updatedAt = clock.now();
+        this.accountEntries.set(e.id, e);
+        this.emit();
+        return this.persist(() => this.storage.put('accountEntries', e), 'the entry');
+    }
+    async deleteAccountEntry(id) {
+        this.accountEntries.delete(id);
+        this.emit();
+        await this.storage.remove('accountEntries', id);
+    }
+    saveAccountSettings(s) {
+        this.accountSettings = s;
+        this.emit();
+        return this.persist(() => this.storage.put('meta', { key: 'accountSettings', value: s }), 'account settings');
     }
     async mutate(ids, fn) {
         const changed = [];
@@ -1677,7 +1877,7 @@ class Store {
             this.urls.set(id, u);
             return u;
         }
-        catch {
+        catch (__cbe) {
             return '';
         }
     }
@@ -1687,7 +1887,7 @@ class Store {
             try {
                 URL.revokeObjectURL(u);
             }
-            catch { /* ignore */ }
+            catch (__cbe) { /* ignore */ }
             this.urls.delete(id);
         }
     }
@@ -1802,7 +2002,7 @@ class Store {
             try {
                 data = await blobToDataUrl(a.blob);
             }
-            catch {
+            catch (__cbe) {
                 continue;
             }
             attachments.push({
@@ -1820,7 +2020,7 @@ class Store {
         try {
             data = JSON.parse(text);
         }
-        catch {
+        catch (__cbe) {
             throw new Error('This file is not a Notis backup.');
         }
         if (!data || typeof data !== 'object' || data.app !== 'notis') {
@@ -1843,7 +2043,7 @@ class Store {
                 if (a)
                     atts.push(a);
             }
-            catch { /* skip one broken attachment */ }
+            catch (__cbe) { /* skip one broken attachment */ }
         }
         for (const l of labels)
             this.labels.set(l.id, l);
@@ -1866,7 +2066,7 @@ class Store {
         const out = [];
         const list = [...this.notes.values()].filter((n) => n.trashedAt === null).sort((a, b) => b.updatedAt - a.updatedAt);
         for (const n of list) {
-            const names = n.labelIds.map((id) => this.labels.get(id)?.name).filter(Boolean).join(', ');
+            const names = n.labelIds.map((id) => (this.labels.get(id) || {}).name).filter(Boolean).join(', ');
             out.push(noteToText(n, names));
         }
         return out.join('\n\n----------\n\n');
@@ -1892,7 +2092,7 @@ function noteToText(n, labelNames = '') {
             lines.push((i.checked ? '[x] ' : '[ ] ') + i.text);
     }
     else if (n.body.trim())
-        lines.push(n.body.trimEnd());
+        lines.push(String(n.body).replace(/\s+$/, ''));
     if (labelNames)
         lines.push('Labels: ' + labelNames);
     return lines.join('\n');
@@ -1920,12 +2120,13 @@ function parseHash(hash) {
     const parts = raw.split('/').map((p) => { try {
         return decodeURIComponent(p);
     }
-    catch {
+    catch (__cbe) {
         return p;
     } });
     const [a, b] = parts;
     switch (a) {
         case 'reminders': return { name: 'reminders' };
+        case 'account': return { name: 'account' };
         case 'labels': return { name: 'labels' };
         case 'label': return b ? { name: 'label', id: b } : { name: 'notes' };
         case 'archive': return { name: 'archive' };
@@ -1939,6 +2140,7 @@ function parseHash(hash) {
 function hashFor(r) {
     switch (r.name) {
         case 'notes': return '#/';
+        case 'account': return '#/account';
         case 'label': return '#/label/' + encodeURIComponent(r.id);
         case 'note': return '#/note/' + encodeURIComponent(r.id);
         default: return '#/' + r.name;
@@ -2014,7 +2216,7 @@ function notificationState() {
             return 'unsupported';
         return Notification.permission;
     }
-    catch {
+    catch (__cbe) {
         return 'unsupported';
     }
 }
@@ -2027,7 +2229,7 @@ async function askNotificationPermission(force = false) {
             await Notification.requestPermission();
         }
     }
-    catch { /* some browsers throw outside a gesture */ }
+    catch (__cbe) { /* some browsers throw outside a gesture */ }
 }
 function systemNotify(title, body) {
     try {
@@ -2036,10 +2238,10 @@ function systemNotify(title, body) {
             setTimeout(() => { try {
                 n.close();
             }
-            catch { /* ignore */ } }, 12000);
+            catch (__cbe) { /* ignore */ } }, 12000);
         }
     }
-    catch { /* Android Chrome only allows notifications from a service worker, in-app alerts still work */ }
+    catch (__cbe) { /* Android Chrome only allows notifications from a service worker, in-app alerts still work */ }
 }
 function say(message) { toast(message); }
 
@@ -2069,7 +2271,7 @@ function showAlert(n) {
     const b = box();
     if (b.querySelector('[data-note="' + n.id + '"]'))
         return;
-    const at = n.reminder?.at ?? clock.now();
+    const at = __nn((n.reminder || {}).at, clock.now());
     const el = h('div', { class: 'alert-card', 'data-testid': 'alert-card', 'data-note': n.id, role: 'alert' }, h('div', { class: 'alert-head' }, icon('bell-ringing:fill', 20), h('div', { class: 'grow' }, h('div', { class: 'alert-title', text: snippet(n) }), h('div', { class: 'small muted', text: formatReminder(at, clock.now()) })), iconButton('x', 'Dismiss reminder', () => el.remove(), { testid: 'alert-dismiss', size: 18 })), h('div', { class: 'alert-actions' }, h('button', { type: 'button', class: 'btn', 'data-testid': 'alert-snooze', onclick: () => {
             sheet({
                 title: 'Snooze until', testid: 'snooze-sheet',
@@ -2081,7 +2283,7 @@ function showAlert(n) {
         } }, 'Snooze'), h('button', { type: 'button', class: 'btn', 'data-testid': 'alert-open', onclick: () => { el.remove(); void openNote(n.id); } }, 'Open'), h('button', { type: 'button', class: 'btn primary', 'data-testid': 'alert-done', onclick: async () => { el.remove(); await store.completeReminder(n.id); say('Reminder done'); } }, 'Done')));
     b.appendChild(el);
     while (b.children.length > 3)
-        b.firstElementChild?.remove();
+        if (b.firstElementChild) b.firstElementChild.remove();
 }
 function checkReminders() {
     try {
@@ -2122,7 +2324,7 @@ function reminderDialog(noteId, onSaved) {
     const startAt = existing && !existing.done ? existing.at : roundUpToHour(now + 3_600_000);
     const date = h('input', { type: 'date', id: 'rem-date', 'data-testid': 'rem-date', value: toDateInput(startAt), min: toDateInput(now) });
     const time = h('input', { type: 'time', id: 'rem-time', 'data-testid': 'rem-time', value: toTimeInput(startAt) });
-    const repeat = h('select', { id: 'rem-repeat', 'data-testid': 'rem-repeat' }, ['none', 'daily', 'weekly', 'monthly', 'yearly'].map((r) => h('option', { value: r, selected: (existing?.repeat ?? 'none') === r }, repeatLabel(r))));
+    const repeat = h('select', { id: 'rem-repeat', 'data-testid': 'rem-repeat' }, ['none', 'daily', 'weekly', 'monthly', 'yearly'].map((r) => h('option', { value: r, selected: __nn((existing || {}).repeat, 'none') === r }, repeatLabel(r))));
     const error = h('p', { class: 'field-error', role: 'alert', 'data-testid': 'rem-error', hidden: true });
     const quick = quickPicks(now).map((q, i) => h('button', {
         type: 'button', class: 'chip', 'data-testid': 'rem-quick-' + i,
@@ -2133,7 +2335,7 @@ function reminderDialog(noteId, onSaved) {
     if (existing) {
         actions.push({
             label: 'Delete reminder', danger: true, testid: 'rem-delete',
-            run: async () => { await store.setReminder(noteId, null); toast('Reminder deleted'); onSaved?.(); }
+            run: async () => { await store.setReminder(noteId, null); toast('Reminder deleted'); if (onSaved) onSaved(); }
         });
     }
     actions.push({ label: 'Cancel', testid: 'rem-cancel' });
@@ -2154,7 +2356,7 @@ function reminderDialog(noteId, onSaved) {
             await store.setReminder(noteId, { at, anchor: at, repeat: repeat.value, done: false, notified: false });
             void askNotificationPermission();
             toast('Reminder set for ' + formatReminder(at, clock.now()));
-            onSaved?.();
+            if (onSaved) onSaved();
             return true;
         }
     });
@@ -2182,7 +2384,7 @@ function labelPicker(noteIds) {
     const stateOf = (labelId) => {
         let c = 0;
         for (const id of noteIds)
-            if (store.notes.get(id)?.labelIds.includes(labelId))
+            if (store.notes.get(id) != null && store.notes.get(id).labelIds.includes(labelId))
                 c++;
         return c === 0 ? 'none' : c === noteIds.length ? 'all' : 'some';
     };
@@ -2293,7 +2495,7 @@ function pickFiles(opts) {
             input.remove();
             resolve(files);
         };
-        input.addEventListener('change', () => finish([...(input.files ?? [])]));
+        input.addEventListener('change', () => finish([...__nn(input.files, [])]));
         input.addEventListener('cancel', () => finish([]));
         document.body.appendChild(input);
         input.click();
@@ -2317,7 +2519,7 @@ async function copyText(text) {
             return true;
         }
     }
-    catch { /* fall through */ }
+    catch (__cbe) { /* fall through */ }
     try {
         const ta = document.createElement('textarea');
         ta.value = text;
@@ -2329,7 +2531,7 @@ async function copyText(text) {
         ta.remove();
         return ok;
     }
-    catch {
+    catch (__cbe) {
         return false;
     }
 }
@@ -2456,7 +2658,7 @@ function drawingThumb(id, d, width = 360) {
         thumbCache.set(key, url);
         return url;
     }
-    catch {
+    catch (__cbe) {
         return '';
     }
 }
@@ -2474,7 +2676,7 @@ const DRAW_TOOLS = [
 ];
 function openDrawing(note, attachmentId, onDone) {
     const existing = attachmentId ? store.attachments.get(attachmentId) : undefined;
-    const drawing = existing?.drawing
+    const drawing = (existing || {}).drawing
         ? JSON.parse(JSON.stringify(existing.drawing))
         : { aspect: 0, strokes: [] };
     let undoStack = [];
@@ -2561,7 +2763,7 @@ function openDrawing(note, attachmentId, onDone) {
         try {
             canvas.setPointerCapture(ev.pointerId);
         }
-        catch { /* ignore */ }
+        catch (__cbe) { /* ignore */ }
         undoStack.push(drawing.strokes.slice());
         redoStack = [];
         current = { tool, color, size: sizeStep * 0.002, points: [toPoint(ev)] };
@@ -2668,7 +2870,7 @@ function openDrawing(note, attachmentId, onDone) {
     layer = openLayer(root, {
         esc: false,
         onDispose: () => { if (raf)
-            cancelAnimationFrame(raf); ro?.disconnect(); window.removeEventListener('resize', layout); }
+            cancelAnimationFrame(raf); if (ro) ro.disconnect(); window.removeEventListener('resize', layout); }
     });
     const onKey = (ev) => {
         if (layer.closed) {
@@ -2707,7 +2909,7 @@ function openDrawing(note, attachmentId, onDone) {
 
 
 function openViewer(note, startId, onChanged) {
-    const images = () => note.attachmentIds.filter((id) => store.attachments.get(id)?.kind === 'image');
+    const images = () => note.attachmentIds.filter((id) => (store.attachments.get(id) || {}).kind === 'image');
     let index = Math.max(0, images().indexOf(startId));
     let scale = 1, tx = 0, ty = 0;
     const pointers = new Map();
@@ -2766,7 +2968,7 @@ function openViewer(note, startId, onChanged) {
         try {
             stage.setPointerCapture(ev.pointerId);
         }
-        catch { /* ignore */ }
+        catch (__cbe) { /* ignore */ }
         if (pointers.size === 2) {
             const [a, b] = [...pointers.values()];
             pinchStart = Math.hypot(a.x - b.x, a.y - b.y) || 1;
@@ -2837,12 +3039,12 @@ function pickMime() {
             if (MR.isTypeSupported(t))
                 return t;
         }
-        catch { /* try next */ }
+        catch (__cbe) { /* try next */ }
     }
     return '';
 }
 function openVoice(note, onDone) {
-    let state = typeof MediaRecorder === 'undefined' || !navigator.mediaDevices?.getUserMedia ? 'unsupported' : 'idle';
+    let state = typeof MediaRecorder === 'undefined' || !((navigator.mediaDevices || {}).getUserMedia) ? 'unsupported' : 'idle';
     let stream = null;
     let recorder = null;
     let chunks = [];
@@ -2866,7 +3068,7 @@ function openVoice(note, onDone) {
                 try {
                     t.stop();
                 }
-                catch { /* ignore */ }
+                catch (__cbe) { /* ignore */ }
             }
             stream = null;
         }
@@ -2880,25 +3082,25 @@ function openVoice(note, onDone) {
             if (recorder && recorder.state !== 'inactive')
                 recorder.stop();
         }
-        catch { /* ignore */ }
+        catch (__cbe) { /* ignore */ }
         recorder = null;
         try {
-            recognizer?.abort();
+            if (recognizer) recognizer.abort();
         }
-        catch { /* ignore */ }
+        catch (__cbe) { /* ignore */ }
         recognizer = null;
         stopTracks();
         if (audioUrl) {
             try {
                 URL.revokeObjectURL(audioUrl);
             }
-            catch { /* ignore */ }
+            catch (__cbe) { /* ignore */ }
             audioUrl = '';
         }
     }
     function startRecognition() {
         const w = window;
-        const Ctor = w.SpeechRecognition ?? w.webkitSpeechRecognition;
+        const Ctor = __nn(w.SpeechRecognition, w.webkitSpeechRecognition);
         if (!Ctor) {
             sttFailed = true;
             return;
@@ -2920,7 +3122,7 @@ function openVoice(note, onDone) {
             r.start();
             recognizer = r;
         }
-        catch {
+        catch (__cbe) {
             sttFailed = true;
         }
     }
@@ -2942,7 +3144,7 @@ function openVoice(note, onDone) {
             recorder = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
             mime = recorder.mimeType || mime || 'audio/webm';
         }
-        catch {
+        catch (__cbe) {
             stopTracks();
             state = 'unsupported';
             draw();
@@ -2989,11 +3191,11 @@ function openVoice(note, onDone) {
         try {
             recorder.pause();
         }
-        catch { /* ignore */ }
+        catch (__cbe) { /* ignore */ }
         try {
-            recognizer?.stop();
+            if (recognizer) recognizer.stop();
         }
-        catch { /* ignore */ }
+        catch (__cbe) { /* ignore */ }
         state = 'paused';
         draw();
     }
@@ -3003,13 +3205,13 @@ function openVoice(note, onDone) {
         try {
             recorder.resume();
         }
-        catch { /* ignore */ }
+        catch (__cbe) { /* ignore */ }
         startedAt = performance.now();
         state = 'recording';
         try {
-            recognizer?.start();
+            if (recognizer) recognizer.start();
         }
-        catch { /* ignore */ }
+        catch (__cbe) { /* ignore */ }
         draw();
     }
     function stop() {
@@ -3022,13 +3224,13 @@ function openVoice(note, onDone) {
             timer = null;
         }
         try {
-            recognizer?.stop();
+            if (recognizer) recognizer.stop();
         }
-        catch { /* ignore */ }
+        catch (__cbe) { /* ignore */ }
         try {
-            recorder?.stop();
+            if (recorder) recorder.stop();
         }
-        catch {
+        catch (__cbe) {
             stopTracks();
             state = 'idle';
             draw();
@@ -3049,7 +3251,7 @@ function openVoice(note, onDone) {
         return h('button', { type: 'button', class: cls, 'data-testid': testid, onclick: run }, label);
     }
     function draw() {
-        if (layer?.closed)
+        if (layer && layer.closed)
             return;
         body.replaceChildren();
         const cancelBtn = btn('Cancel', 'voice-cancel', () => { void layer.close(); });
@@ -3097,7 +3299,7 @@ function writeJournal(n) {
             return;
         localStorage.setItem(JOURNAL_KEY, text);
     }
-    catch { /* storage unavailable, the normal autosave still runs */ }
+    catch (__cbe) { /* storage unavailable, the normal autosave still runs */ }
 }
 function clearJournal(id) {
     try {
@@ -3108,7 +3310,7 @@ function clearJournal(id) {
         if (d && d.id === id)
             localStorage.removeItem(JOURNAL_KEY);
     }
-    catch { /* ignore */ }
+    catch (__cbe) { /* ignore */ }
 }
 /** Applies an unsaved draft left behind by a sudden close. Call once after the store is loaded. */
 async function recoverDraft() {
@@ -3116,7 +3318,7 @@ async function recoverDraft() {
     try {
         raw = localStorage.getItem(JOURNAL_KEY);
     }
-    catch {
+    catch (__cbe) {
         return;
     }
     if (!raw)
@@ -3154,11 +3356,11 @@ async function recoverDraft() {
         localStorage.removeItem(JOURNAL_KEY);
         toast('Recovered your last edit');
     }
-    catch {
+    catch (__cbe) {
         try {
             localStorage.removeItem(JOURNAL_KEY);
         }
-        catch { /* ignore */ }
+        catch (__cbe) { /* ignore */ }
     }
 }
 function renderEditor(id) {
@@ -3237,7 +3439,7 @@ function renderEditor(id) {
     let popTimer = null;
     function bindHashtag(el, anchor, setValue) {
         const update = () => {
-            const hit = hashtagAtCaret(el.value, el.selectionStart ?? 0);
+            const hit = hashtagAtCaret(el.value, __nn(el.selectionStart, 0));
             if (!hit || readonly()) {
                 pop.hidden = true;
                 return;
@@ -3247,12 +3449,12 @@ function renderEditor(id) {
             const exact = matches.some((l) => normalize(l.name) === q);
             pop.replaceChildren();
             const apply = async (labelId) => {
-                const caret = el.selectionStart ?? el.value.length;
+                const caret = __nn(el.selectionStart, el.value.length);
                 el.value = el.value.slice(0, hit.start) + el.value.slice(caret);
                 try {
                     el.setSelectionRange(hit.start, hit.start);
                 }
-                catch { /* ignore */ }
+                catch (__cbe) { /* ignore */ }
                 setValue(el.value);
                 autoGrow(el);
                 pop.hidden = true;
@@ -3292,7 +3494,7 @@ function renderEditor(id) {
     bindHashtag(body, () => body, (v) => { note.body = v; });
     /* ---------- checklist ---------- */
     function focusFirstItem() {
-        listEl.querySelector('.item-text')?.focus();
+        var __btf1 = listEl.querySelector('.item-text'); if (__btf1) __btf1.focus();
     }
     function focusItem(itemId, end = true) {
         const el = listEl.querySelector('[data-item="' + itemId + '"] .item-text');
@@ -3302,7 +3504,7 @@ function renderEditor(id) {
                 try {
                     el.setSelectionRange(el.value.length, el.value.length);
                 }
-                catch { /* ignore */ }
+                catch (__cbe) { /* ignore */ }
             }
         }
     }
@@ -3346,7 +3548,7 @@ function renderEditor(id) {
         input.addEventListener('keydown', (ev) => {
             if (ev.key === 'Enter' && !ev.shiftKey && !ev.isComposing) {
                 ev.preventDefault();
-                const caret = input.selectionStart ?? input.value.length;
+                const caret = __nn(input.selectionStart, input.value.length);
                 const rest = input.value.slice(caret);
                 if (rest) {
                     it.text = input.value.slice(0, caret);
@@ -3372,7 +3574,7 @@ function renderEditor(id) {
     function prevActive(itemId) {
         const active = activeItems();
         const i = active.findIndex((x) => x.id === itemId);
-        return i > 0 ? active[i - 1].id : (active[1]?.id ?? null);
+        return i > 0 ? active[i - 1].id : __nn((active[1] || {}).id, null);
     }
     function activeItems() {
         return store.settings.checkedToBottom ? note.items.filter((x) => !x.checked) : note.items;
@@ -3389,7 +3591,7 @@ function renderEditor(id) {
         note.items[ib] = a;
         structural();
         renderList();
-        listEl.querySelector('[data-item="' + itemId + '"] .drag')?.focus();
+        var __btf2 = listEl.querySelector('[data-item="' + itemId + '"] .drag'); if (__btf2) __btf2.focus();
     }
     function renderList() {
         listEl.replaceChildren();
@@ -3441,7 +3643,7 @@ function renderEditor(id) {
             try {
                 handle.setPointerCapture(ev.pointerId);
             }
-            catch { /* ignore */ }
+            catch (__cbe) { /* ignore */ }
             row.classList.add('dragging');
             const move = (e) => {
                 const rows = [...box.querySelectorAll(':scope > .item-row')].filter((r) => r !== row);
@@ -3512,7 +3714,7 @@ function renderEditor(id) {
     function renderAttachments() {
         const sig = note.attachmentIds.map((aid) => {
             const a = store.attachments.get(aid);
-            return aid + (a?.drawing ? ':' + a.drawing.strokes.length + ':' + a.drawing.strokes.reduce((n, s) => n + s.points.length, 0) : '') + (a?.transcript ?? '') + (readonly() ? 'r' : '');
+            return aid + ((a || {}).drawing ? ':' + a.drawing.strokes.length + ':' + a.drawing.strokes.reduce((n, s) => n + s.points.length, 0) : '') + __nn((a || {}).transcript, '') + (readonly() ? 'r' : '');
         }).join('|');
         if (sig === attKey)
             return;
@@ -3844,7 +4046,7 @@ function noteCard(n, opts = {}) {
         if (done.length)
             children.push(h('span', { class: 'card-more small muted', text: done.length + (done.length === 1 ? ' completed item' : ' completed items') }));
     }
-    const audios = n.attachmentIds.map((id) => store.attachments.get(id)).filter((a) => a?.kind === 'audio');
+    const audios = n.attachmentIds.map((id) => store.attachments.get(id)).filter((a) => (a || {}).kind === 'audio');
     if (audios.length) {
         const a = audios[0];
         children.push(h('span', { class: 'card-audio small' }, icon('microphone', 16), h('span', { text: 'Voice note' + (a.durationMs ? ' ' + formatDuration(a.durationMs) : '') + (audios.length > 1 ? ' +' + (audios.length - 1) : '') })));
@@ -3858,7 +4060,7 @@ function noteCard(n, opts = {}) {
         const overdue = !r.done && r.at <= now;
         chips.push(h('span', { class: 'chip static' + (overdue ? ' overdue' : '') + (r.done ? ' done' : '') }, icon('clock', 14), formatReminder(r.at, now)));
     }
-    const names = n.labelIds.map((id) => store.labels.get(id)?.name).filter((x) => !!x);
+    const names = n.labelIds.map((id) => (store.labels.get(id) || {}).name).filter((x) => !!x);
     for (const name of names.slice(0, 3))
         chips.push(h('span', { class: 'chip static', text: name }));
     if (names.length > 3)
@@ -3882,7 +4084,7 @@ function noteCard(n, opts = {}) {
                 toggleSelect(n.id);
                 return;
             }
-            opts.onOpen?.(n);
+            if (opts.onOpen) opts.onOpen(n);
             void openNote(n.id);
         }
     }, children);
@@ -3913,7 +4115,7 @@ function noteCard(n, opts = {}) {
         'aria-label': (n.pinned ? 'Unpin note: ' : 'Pin note: ') + summary(n),
         onclick: () => { void store.setPinned([n.id], !n.pinned); }
     }, icon(n.pinned ? 'push-pin:fill' : 'push-pin', 18)) : null;
-    return h('article', { class: 'card' + (selected ? ' selected' : '') + (selecting ? ' selecting' : ''), 'data-color': n.color, 'data-testid': 'card', 'data-id': n.id }, main, sel, pin, opts.extra ?? null);
+    return h('article', { class: 'card' + (selected ? ' selected' : '') + (selecting ? ' selecting' : ''), 'data-color': n.color, 'data-testid': 'card', 'data-id': n.id }, main, sel, pin, __nn(opts.extra, null));
 }
 function visible(notes) {
     return [...notes].filter((n) => !noteIsEmpty(n));
@@ -3994,7 +4196,7 @@ function searchView() {
             if (f.color)
                 chips.push(h('button', { type: 'button', class: 'chip on', 'data-testid': 'active-filter', 'aria-label': 'Remove filter ' + COLOR_NAMES[f.color], onclick: () => setColor(f.color) }, COLOR_NAMES[f.color], icon('x', 14)));
             if (f.labelId) {
-                const name = store.labels.get(f.labelId)?.name;
+                const name = (store.labels.get(f.labelId) || {}).name;
                 if (name)
                     chips.push(h('button', { type: 'button', class: 'chip on', 'data-testid': 'active-filter', 'aria-label': 'Remove filter ' + name, onclick: () => setLabel(f.labelId) }, name, icon('x', 14)));
                 else
@@ -4131,7 +4333,7 @@ function listView(route, labelId = null) {
     const bar = h('div', { class: 'bar-slot' });
     const dock = h('div', { class: 'dock-slot' });
     const el = h('section', { class: 'view list-view', 'data-view': route, 'aria-label': route }, bar, scroller, dock);
-    const labelName = () => (labelId ? store.labels.get(labelId)?.name ?? 'Label' : '');
+    const labelName = () => (labelId ? __nn((store.labels.get(labelId) || {}).name, 'Label') : '');
     const titleOf = () => ({ notes: 'Notes', reminders: 'Reminders', label: labelName(), archive: 'Archive', trash: 'Trash' })[route];
     function topbar() {
         if (app.selection.size > 0)
@@ -4246,7 +4448,7 @@ function listView(route, labelId = null) {
     update();
     return {
         el, update,
-        afterMount() { el.querySelector('[data-testid=view-title]')?.focus({ preventScroll: true }); }
+        afterMount() { var __btf3 = el.querySelector('[data-testid=view-title]'); if (__btf3) __btf3.focus({ preventScroll: true }); }
     };
 }
 /* ---------- labels manager ---------- */
@@ -4306,7 +4508,7 @@ function labelsView() {
             ] });
         field.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') {
             ev.preventDefault();
-            document.querySelector('[data-testid=label-rename-save]')?.click();
+            var __btf4 = document.querySelector('[data-testid=label-rename-save]'); if (__btf4) __btf4.click();
         } });
     }
     function draw() {
@@ -4340,7 +4542,7 @@ function labelsView() {
 
 
 
-const APP_VERSION = '1.0.0';
+const APP_VERSION = '2.0.0';
 function seg(name, value, options, onPick) {
     return h('div', { class: 'seg', role: 'radiogroup', 'aria-label': name }, options.map(([v, label]) => h('button', {
         type: 'button', role: 'radio', 'aria-checked': String(v === value), class: 'seg-btn' + (v === value ? ' on' : ''), 'data-testid': 'seg-' + v,
@@ -4356,6 +4558,27 @@ function settingsView(openDrawer) {
     const el = h('section', { class: 'view', 'data-view': 'settings', 'aria-label': 'Settings' }, h('header', { class: 'topbar' }, iconButton('list', 'Open menu', () => openDrawer(), { testid: 'menu-btn' }), h('h1', { class: 'topbar-title grow', tabindex: '-1', 'data-testid': 'view-title', text: 'Settings' })), scroller);
     function group(title, ...rows) {
         return h('section', { class: 'group' }, h('h2', { class: 'section-title', text: title }), h('div', { class: 'group-card' }, rows));
+    }
+    function driveGroup() {
+        var base = syncEngine.signedIn
+            ? acctT('signedInAs') + (syncEngine.account ? ' ' + syncEngine.account : '')
+            : acctT('notSignedIn');
+        var statusText = h('div', { class: 'small muted pad', 'data-testid': 'drive-status',
+            text: __nn(syncEngine.statusText, base) });
+        syncEngine.statusEl = statusText;
+        return group(acctT('syncTitle'), statusText,
+            rowButton(syncEngine.signedIn ? acctT('signOut') : acctT('signIn'), 'sync-status', 'drive-sign', async () => {
+                if (!window.NotisAndroid) {
+                    toast(acctT('seeReadme'));
+                    return;
+                }
+                if (syncEngine.signedIn) {
+                    window.NotisAndroid.driveSignOut();
+                } else {
+                    window.NotisAndroid.driveSignIn();
+                }
+            }),
+            rowButton(acctT('syncNow'), 'sync-now', 'drive-sync-now', () => { syncNow(true); }));
     }
     async function exportJson() {
         try {
@@ -4403,7 +4626,7 @@ function settingsView(openDrawer) {
                 return;
             await store.clearAll();
             toast('All data deleted');
-        }, false, true)), group('Install on your phone', h('p', { class: 'small pad', text: 'iPhone: open this page in Safari, tap Share, then Add to Home Screen.' }), h('p', { class: 'small pad', text: 'Android: open this page in Chrome, tap the menu, then Install app or Add to Home screen.' }), h('p', { class: 'small muted pad', text: 'The page must be opened from a web address (https) for this to work.' })), group('About', h('div', { class: 'setting-row' }, h('div', { class: 'grow' }, h('div', { class: 'setting-label', text: 'Notis' }), h('div', { class: 'small muted', 'data-testid': 'app-version', text: 'Version ' + APP_VERSION }))), h('p', { class: 'small muted pad', text: 'Everything stays on this device. No account, no tracking, no network requests.' })));
+        }, false, true)), group('Install on your phone', h('p', { class: 'small pad', text: 'iPhone: open this page in Safari, tap Share, then Add to Home Screen.' }), h('p', { class: 'small pad', text: 'Android: open this page in Chrome, tap the menu, then Install app or Add to Home screen.' }), h('p', { class: 'small muted pad', text: 'The page must be opened from a web address (https) for this to work.' })), driveGroup(), group('About', h('div', { class: 'setting-row' }, h('div', { class: 'grow' }, h('div', { class: 'setting-label', text: 'Notis' }), h('div', { class: 'small muted', 'data-testid': 'app-version', text: window.NotisAPK.t('version') + ' ' + APP_VERSION })), h('button', { type: 'button', class: 'apk-dot', title: 'Update available', 'aria-label': 'Dismiss update dot', onclick: (e) => { e.stopPropagation(); window.NotisAPK.dismissDot(); } })), rowButton(window.NotisAPK.t('language'), 'text-aa', 'apk-language', () => window.NotisAPK.toggleLanguage()), rowButton(window.NotisAPK.t('checkUpdates'), 'arrow-clockwise', 'apk-check-update', () => window.NotisAPK.checkUpdates()), h('p', { class: 'small muted pad', text: window.NotisAPK.t('offlineNote') })));
         scroller.replaceChildren(wrap);
         scroller.scrollTop = top;
     }
@@ -4431,7 +4654,8 @@ function openDrawer() {
     const active = (name, id) => r.name === name && (id === undefined || (r.name === 'label' && r.id === id));
     const item = (label, ic, testid, route, isActive) => h('button', { type: 'button', class: 'drawer-item' + (isActive ? ' active' : ''), 'data-testid': testid, 'aria-current': isActive ? 'page' : null, onclick: () => { void navigate(route); } }, icon(ic, 22), h('span', { class: 'grow', text: label }));
     const labels = store.sortedLabels();
-    const root = h('div', { class: 'layer drawer-layer', 'data-testid': 'drawer' }, h('div', { class: 'scrim', onclick: () => { void layer.close(); } }), h('aside', { class: 'drawer', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Menu' }, h('div', { class: 'brand' }, h('span', { class: 'brand-mark' }, icon('note-pencil', 22)), h('span', { class: 'brand-name', text: 'Notis' })), h('nav', { class: 'drawer-nav', 'aria-label': 'Main' }, item('Notes', 'note', 'drawer-notes', { name: 'notes' }, active('notes')), item('Reminders', 'bell', 'drawer-reminders', { name: 'reminders' }, active('reminders')), h('div', { class: 'drawer-sep' }), h('div', { class: 'drawer-head' }, h('span', { class: 'grow', text: 'Labels' }), h('button', { type: 'button', class: 'btn ghost', 'data-testid': 'drawer-labels-edit', onclick: () => { void navigate({ name: 'labels' }); } }, labels.length ? 'Edit' : 'Create')), labels.map((l) => item(l.name, 'tag', 'drawer-label', { name: 'label', id: l.id }, active('label', l.id))), h('div', { class: 'drawer-sep' }), item('Archive', 'archive', 'drawer-archive', { name: 'archive' }, active('archive')), item('Trash', 'trash', 'drawer-trash', { name: 'trash' }, active('trash')), item('Settings', 'gear', 'drawer-settings', { name: 'settings' }, active('settings')))));
+    const root = h('div', { class: 'layer drawer-layer', 'data-testid': 'drawer' }, h('div', { class: 'scrim', onclick: () => { void layer.close(); } }), h('aside', { class: 'drawer', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Menu' }, h('div', { class: 'brand' }, h('span', { class: 'brand-mark' }, icon('note-pencil', 22)), h('span', { class: 'brand-name', text: 'Notis' })), h('nav', { class: 'drawer-nav', 'aria-label': 'Main' }, item('Notes', 'note', 'drawer-notes', { name: 'notes' }, active('notes')), item('Reminders', 'bell', 'drawer-reminders', { name: 'reminders' }, active('reminders')), item(acctT('title'), 'account-home', 'drawer-account', { name: 'account' }, active('account')),
+                h('button', { type: 'button', class: 'drawer-item', 'data-testid': 'drawer-sync-now', onclick: () => { syncNow(true); } }, icon('sync-now', 22), h('span', { class: 'grow', text: acctT('syncNow') })), h('div', { class: 'drawer-sep' }), h('div', { class: 'drawer-head' }, h('span', { class: 'grow', text: 'Labels' }), h('button', { type: 'button', class: 'btn ghost', 'data-testid': 'drawer-labels-edit', onclick: () => { void navigate({ name: 'labels' }); } }, labels.length ? 'Edit' : 'Create')), labels.map((l) => item(l.name, 'tag', 'drawer-label', { name: 'label', id: l.id }, active('label', l.id))), h('div', { class: 'drawer-sep' }), item('Archive', 'archive', 'drawer-archive', { name: 'archive' }, active('archive')), item('Trash', 'trash', 'drawer-trash', { name: 'trash' }, active('trash')), item('Settings', 'gear', 'drawer-settings', { name: 'settings' }, active('settings')))));
     const layer = openLayer(root);
 }
 function errorView(message) {
@@ -4448,6 +4672,7 @@ function build(route) {
         case 'labels': return { view: labelsView() };
         case 'search': return { view: searchView() };
         case 'settings': return { view: settingsView(openDrawer) };
+        case 'account': return { view: accountView() };
         case 'note': {
             const ed = renderEditor(route.id);
             if (!ed)
@@ -4460,8 +4685,8 @@ function show() {
     const route = app.route;
     if (current) {
         try {
-            current.editor?.dispose();
-            current.view.dispose?.();
+            if (current.editor) current.editor.dispose();
+            if (current.view.dispose) current.view.dispose();
         }
         catch (e) {
             console.error(e);
@@ -4489,8 +4714,8 @@ function show() {
     current = { ...built, route };
     main.replaceChildren(built.view.el);
     try {
-        built.editor?.afterMount();
-        built.view.afterMount?.();
+        if (built.editor) built.editor.afterMount();
+        if (built.view.afterMount) built.view.afterMount();
     }
     catch (e) {
         console.error(e);
@@ -4537,7 +4762,8 @@ function mountShell(root) {
         }
         refreshCurrent();
     });
-    window.matchMedia?.('(prefers-color-scheme: dark)').addEventListener?.('change', () => applyTheme(store.settings.theme));
+    var __mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+    if (__mq && __mq.addEventListener) __mq.addEventListener('change', () => applyTheme(store.settings.theme));
     document.addEventListener('keydown', (ev) => {
         if (ev.key === 'Escape' && app.selection.size > 0 && !document.querySelector('.layer'))
             clearSelection();
@@ -4550,6 +4776,1213 @@ function mountShell(root) {
     show();
 }
 
+
+/* =====================================================================
+   Daily Account (حساب روز) — v1.1.0
+   Decisions 12, 23, 24, 27, 28, 30, 32, 33, 34: income, spending, items
+   (name, quantity, price, auto total), small date, note, automatic
+   savings (= income − spending) plus a target and an optional manual
+   adjustment, debt kept separate, four ranges on the savings graph
+   (week, month, 6 months, year) with the highest point marked, five
+   currencies never mixed, English and modern easy Urdu, full RTL.
+   ===================================================================== */
+const ACCT_STR = {
+    en: {
+        title: 'Daily Account', income: 'Income', expense: 'Spending',
+        adjust: 'Adjustment', debt: 'Debt', addIncome: 'Add income', addExpense: 'Add spending',
+        addAdjust: 'Adjustment', addDebt: 'Debt', amount: 'Amount', note: 'Note',
+        items: 'Items', addItem: 'Add item', itemName: 'Item name', qty: 'Qty', price: 'Price',
+        total: 'Total', date: 'Date', currency: 'Currency', savings: 'Savings',
+        target: 'Savings target', editTarget: 'Change target', graph: 'Savings graph',
+        rangeW: 'Week', rangeM: 'Month', range6: '6 months', rangeY: 'Year',
+        highest: 'Highest savings', monthIncome: 'Income this month', monthExpense: 'Spending this month',
+        monthSavings: 'Savings this month', debtTotal: 'Debt total', ofTarget: 'of target',
+        save: 'Save', cancel: 'Cancel', delete: 'Delete', edit: 'Edit',
+        newEntry: 'New entry', editEntry: 'Edit entry',
+        minus: 'Minus (−)', plus: 'Plus (+)',
+        emptyTitle: 'Nothing recorded yet', emptyBody: 'Add your first income or spending below. Everything stays on this phone.',
+        errAmount: 'Enter an amount.', errDate: 'Pick a valid date.', errFuture: 'The date cannot be in the future.',
+        errItem: 'Give each item a name or a price.', errTarget: 'Enter a valid amount.',
+        saved: 'Saved', deleted: 'Deleted', itemsOf: (n) => n + ' item' + (n === 1 ? '' : 's'),
+        noNote: ''
+    },
+    ur: {
+        title: 'حساب روز', income: 'آمدنی', expense: 'خرچ',
+        adjust: 'تبدیلی', debt: 'قرض', addIncome: 'آمدنی شامل کریں', addExpense: 'خرچ شامل کریں',
+        addAdjust: 'تبدیلی', addDebt: 'قرض', amount: 'رقم', note: 'نوٹ',
+        items: 'آئٹمز', addItem: 'آئٹم شامل کریں', itemName: 'آئٹم کا نام', qty: 'تعداد', price: 'قیمت',
+        total: 'کل', date: 'تاریخ', currency: 'کرنسی', savings: 'بچت',
+        target: 'بچت کا ہدف', editTarget: 'ہدف بدلیں', graph: 'بچت کا گراف',
+        rangeW: 'ہفتہ', rangeM: 'مہینہ', range6: '6 مہینے', rangeY: 'سال',
+        highest: 'سب سے زیادہ بچت', monthIncome: 'اس ماہ کی آمدنی', monthExpense: 'اس ماہ کا خرچ',
+        monthSavings: 'اس ماہ کی بچت', debtTotal: 'کل قرض', ofTarget: 'ہدف کا',
+        save: 'محفوظ کریں', cancel: 'منسوخ', delete: 'ڈیلیٹ', edit: 'بدلیں',
+        newEntry: 'نیا اندراج', editEntry: 'اندراج بدلیں',
+        minus: 'کمی (−)', plus: 'اضافہ (+)',
+        emptyTitle: 'ابھی کوئی اندراج نہیں', emptyBody: 'نیچے والے بٹن سے پہلی آمدنی یا خرچ شامل کریں۔ سب کچھ اسی فون پر رہتا ہے۔',
+        errAmount: 'رقم درج کریں۔', errDate: 'درست تاریخ چنیں۔', errFuture: 'مستقبل کی تاریخ نہیں چل سکتی۔',
+        errItem: 'آئٹم کا نام یا قیمت درج کریں۔', errTarget: 'درست رقم درج کریں۔',
+        saved: 'محفوظ ہو گیا', deleted: 'ڈیلیٹ ہو گیا', itemsOf: (n) => n + ' آئٹمز',
+        noNote: ''
+    }
+};
+const ACCT_SYMBOLS = { PKR: 'Rs', USD: '$', SAR: 'SAR', AED: 'Dh', GBP: '£' };
+function acctLang() {
+    try {
+        var v = localStorage.getItem('notis_apk_lang');
+        if (v === 'ur')
+            return 'ur';
+        if (v === 'en')
+            return 'en';
+    }
+    catch (e) { /* ignore */ }
+    var el = document.documentElement;
+    return el && el.getAttribute && el.getAttribute('lang') === 'ur' ? 'ur' : 'en';
+}
+function acctT(k) {
+    var lang = acctLang();
+    var d = ACCT_STR[lang];
+    if (!d || d[k] === undefined)
+        d = ACCT_STR.en;
+    return d[k];
+}
+function acctMoney(n, cur) {
+    var neg = n < 0;
+    var v = Math.abs(n);
+    var s;
+    try {
+        s = new Intl.NumberFormat(acctLang() === 'ur' ? 'ur-PK' : 'en', {
+            style: 'currency', currency: cur, currencyDisplay: 'code', maximumFractionDigits: 2
+        }).format(v);
+    }
+    catch (e) {
+        s = cur + ' ' + v.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    }
+    return (neg ? '−' : '') + s;
+}
+function acctToday() {
+    var d = new Date();
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+}
+function acctDateNice(s) {
+    var p = s.split('-');
+    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]), 12);
+    try {
+        return new Intl.DateTimeFormat(acctLang() === 'ur' ? 'ur-PK' : 'en-GB',
+            { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' }).format(d);
+    }
+    catch (e) {
+        return s;
+    }
+}
+function acctDayShort(s) {
+    var p = s.split('-');
+    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]), 12);
+    try {
+        return new Intl.DateTimeFormat(acctLang() === 'ur' ? 'ur-PK' : 'en-GB',
+            { day: 'numeric', month: 'short' }).format(d);
+    }
+    catch (e) {
+        return s;
+    }
+}
+function acctShift(s, days) {
+    var p = s.split('-');
+    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]), 12);
+    d.setDate(d.getDate() + days);
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+}
+function acctMonthStart() {
+    return acctToday().slice(0, 8) + '01';
+}
+function acctKindIcon(kind) {
+    return kind === 'income' ? 'income' : kind === 'expense' ? 'expense' : kind === 'debt' ? 'debt' : 'adjust';
+}
+function acctAmountOf(e) {
+    if (e.kind === 'income')
+        return e.amount;
+    if (e.kind === 'expense')
+        return -e.amount;
+    if (e.kind === 'debt')
+        return 0;
+    return e.amount;
+}
+function accountView() {
+    var st = store.accountSettings;
+    var currency = isAccountCurrency(st.lastCurrency) ? st.lastCurrency : 'PKR';
+    var range = 'm';
+    var scroller = h('div', { class: 'view-scroll' });
+    var el = h('section', { class: 'view', 'data-view': 'account', 'aria-label': acctT('title') },
+        h('header', { class: 'topbar' },
+            iconButton('list', 'Open menu', () => openDrawer(), { testid: 'menu-btn' }),
+            h('h2', { class: 'topbar-title', text: acctT('title') }),
+            h('button', { type: 'button', class: 'chip', 'data-testid': 'acct-currency', onclick: pickCurrency },
+                icon('currency', 14), h('span', { text: currency }))),
+        scroller);
+    var ro = null;
+    var onResize = () => drawGraph();
+    function rerender() {
+        st = store.accountSettings;
+        currency = isAccountCurrency(st.lastCurrency) ? st.lastCurrency : 'PKR';
+        buildBody();
+        drawGraph();
+    }
+    function entriesFor(cur) {
+        var out = [];
+        for (const e of store.accountEntries.values())
+            if (e.currency === cur)
+                out.push(e);
+        return out;
+    }
+    function totalsFor(list) {
+        var income = 0, expense = 0, adjust = 0, debt = 0;
+        for (const e of list) {
+            if (e.kind === 'income')
+                income += e.amount;
+            else if (e.kind === 'expense')
+                expense += e.amount;
+            else if (e.kind === 'debt')
+                debt += e.amount;
+            else
+                adjust += e.amount;
+        }
+        return { income: income, expense: expense, adjust: adjust, debt: debt, savings: income - expense + adjust };
+    }
+    function buildBody() {
+        var list = entriesFor(currency);
+        var month = list.filter((e) => e.date >= acctMonthStart());
+        var t = totalsFor(month);
+        var all = totalsFor(list);
+        var target = Number(st.targets[currency]) || 0;
+        var pct = target > 0 ? Math.max(0, Math.min(100, Math.round((t.savings / target) * 100))) : 0;
+        scroller.replaceChildren(
+            h('div', { class: 'acct-date', text: acctDateNice(acctToday()) }),
+            h('div', { class: 'acct-summary' },
+                h('div', { class: 'acct-stats' },
+                    h('div', { class: 'acct-stat in' }, h('div', { class: 'k' }, icon('income', 14), h('span', { text: acctT('monthIncome') })), h('div', { class: 'v', text: acctMoney(t.income, currency) })),
+                    h('div', { class: 'acct-stat out' }, h('div', { class: 'k' }, icon('expense', 14), h('span', { text: acctT('monthExpense') })), h('div', { class: 'v', text: acctMoney(t.expense, currency) })),
+                    h('div', { class: 'acct-stat' }, h('div', { class: 'k' }, icon('trend', 14), h('span', { text: acctT('monthSavings') })), h('div', { class: 'v', text: acctMoney(t.savings, currency) }))),
+                h('div', { class: 'card', style: 'padding:12px; margin:0;' },
+                    h('div', { class: 'acct-target' },
+                        h('div', { class: 'grow' },
+                            h('div', { class: 'k', style: 'font-size:12px; color:var(--muted); display:flex; align-items:center; gap:6px;' },
+                                icon('target', 14), h('span', { text: acctT('target') })),
+                            h('div', { style: 'font-size:15px; font-weight:600; margin-top:4px;', text: acctMoney(target, currency) + (target > 0 ? ' · ' + pct + '% ' + acctT('ofTarget') : '') }),
+                            h('div', { class: 'acct-bar' }, h('i', { style: 'width:' + pct + '%' }))),
+                        h('button', { type: 'button', class: 'btn ghost', 'data-testid': 'acct-target-edit', onclick: editTarget }, acctT('editTarget')))),
+                all.debt > 0 ? h('div', { class: 'acct-debt' }, icon('debt', 14), h('span', { text: acctT('debtTotal') + ': ' + acctMoney(all.debt, currency) })) : null,
+                h('div', { class: 'acct-graph-wrap' },
+                    h('div', { class: 'k', style: 'font-size:12px; color:var(--muted); display:flex; align-items:center; gap:6px; margin-bottom:8px;' },
+                        icon('graph', 14), h('span', { text: acctT('graph') })),
+                    h('canvas', { 'data-testid': 'acct-graph', height: '180' }),
+                    h('div', { class: 'acct-ranges' },
+                        ['w', 'm', 'm6', 'y'].map((r) => h('button', {
+                            type: 'button', class: 'chip' + (range === r ? ' on' : ''), 'aria-pressed': String(range === r),
+                            'data-testid': 'acct-range-' + r, onclick: () => { range = r; buildBody(); }
+                        }, acctT('range' + r.charAt(0).toUpperCase() + r.slice(1))))),
+                    h('div', { class: 'acct-graph-hint', 'data-testid': 'acct-highest', text: graphHighestLabel() }))),
+            h('div', { class: 'acct-addbar' },
+                h('button', { type: 'button', class: 'btn', 'data-testid': 'acct-add-income', onclick: () => entrySheet(null, 'income') }, icon('income', 16), acctT('addIncome')),
+                h('button', { type: 'button', class: 'btn', 'data-testid': 'acct-add-expense', onclick: () => entrySheet(null, 'expense') }, icon('expense', 16), acctT('addExpense')),
+                h('button', { type: 'button', class: 'btn', 'data-testid': 'acct-add-adjust', onclick: () => entrySheet(null, 'adjust') }, icon('adjust', 16), acctT('addAdjust')),
+                h('button', { type: 'button', class: 'btn', 'data-testid': 'acct-add-debt', onclick: () => entrySheet(null, 'debt') }, icon('debt', 16), acctT('addDebt'))),
+            buildList(list));
+    }
+    function buildList(list) {
+        if (!list.length) {
+            return h('div', { class: 'empty', 'data-testid': 'acct-empty' },
+                icon('account-home', 34),
+                h('h2', { text: acctT('emptyTitle') }),
+                h('p', { class: 'small muted', text: acctT('emptyBody') }));
+        }
+        var byDay = new Map();
+        for (const e of list) {
+            if (!byDay.has(e.date))
+                byDay.set(e.date, []);
+            byDay.get(e.date).push(e);
+        }
+        var days = [...byDay.keys()].sort().reverse();
+        var frag = [];
+        for (const day of days) {
+            frag.push(h('div', { class: 'acct-day', text: acctDateNice(day) }));
+            var rows = byDay.get(day).slice().sort((a, b) => b.createdAt - a.createdAt);
+            for (const e of rows) {
+                var cls = e.kind === 'income' ? 'in' : e.kind === 'expense' ? 'out' : e.kind === 'debt' ? 'debt' : '';
+                var sign = e.kind === 'income' ? '+' : e.kind === 'expense' ? '−' : e.kind === 'adjust' ? (e.amount >= 0 ? '+' : '') : '';
+                var title = e.kind === 'expense' && e.items.length
+                    ? (e.items[0].name || acctT('items')) + (e.items.length > 1 ? ' · ' + acctT('itemsOf')(e.items.length) : '')
+                    : acctT(e.kind);
+                var sub = e.note || (e.kind === 'expense' && e.items.length
+                    ? e.items.map((it) => (it.name || '·') + ' ×' + it.qty).join(', ')
+                    : acctT('noNote'));
+                frag.push(h('button', {
+                    type: 'button', class: 'acct-row ' + cls, 'data-testid': 'acct-entry',
+                    onclick: () => entrySheet(e, e.kind)
+                },
+                    icon(acctKindIcon(e.kind), 18),
+                    h('div', { class: 'mid' },
+                        h('div', { class: 't', text: title }),
+                        sub ? h('div', { class: 's', text: sub }) : null),
+                    h('span', { dir: 'ltr', class: 'amt', text: sign + acctMoney(e.kind === 'adjust' ? Math.abs(e.amount) : e.amount, currency) })));
+            }
+        }
+        return h('div', { class: 'acct-list' }, frag);
+    }
+    function pickCurrency() {
+        var body = h('div', { class: 'chip-row', role: 'group', 'aria-label': acctT('currency') });
+        var mark = () => {
+            [...body.children].forEach((c) => {
+                var on = c.getAttribute('data-cur') === currency;
+                c.className = 'chip' + (on ? ' on' : '');
+                c.setAttribute('aria-pressed', String(on));
+            });
+        };
+        for (const c of ACCOUNT_CURRENCIES) {
+            body.appendChild(h('button', {
+                type: 'button', class: 'chip', 'data-cur': c, 'data-testid': 'acct-cur-' + c,
+                onclick: () => { currency = c; currencyChanged(); mark(); }
+            }, c));
+        }
+        var actions = [{ label: acctT('cancel'), testid: 'acct-cur-cancel' }];
+        dialog({ title: acctT('currency'), body, actions, testid: 'acct-currency-dialog' });
+        mark();
+    }
+    async function currencyChanged() {
+        var s = sanitizeAccountSettings(store.accountSettings);
+        s.lastCurrency = currency;
+        await store.saveAccountSettings(s);
+        rerender();
+    }
+    function editTarget() {
+        var input = h('input', {
+            type: 'number', min: '0', step: '0.01', inputmode: 'decimal',
+            value: String(Number(st.targets[currency]) || 0), 'data-testid': 'acct-target-input', 'data-autofocus': true
+        });
+        var error = h('p', { class: 'field-error', role: 'alert', hidden: true });
+        var body = h('div', { class: 'form' },
+            h('div', { class: 'field' }, h('label', { text: acctT('target') + ' · ' + currency }), input), error);
+        var actions = [
+            { label: acctT('cancel'), testid: 'acct-target-cancel' },
+            {
+                label: acctT('save'), primary: true, testid: 'acct-target-save',
+                run: async () => {
+                    var v = Number(input.value);
+                    if (!isFinite(v) || v < 0) {
+                        error.textContent = acctT('errTarget');
+                        error.hidden = false;
+                        return false;
+                    }
+                    var s = sanitizeAccountSettings(store.accountSettings);
+                    s.targets[currency] = v;
+                    await store.saveAccountSettings(s);
+                    toast(acctT('saved'));
+                    rerender();
+                    return true;
+                }
+            }
+        ];
+        dialog({ title: acctT('editTarget'), body, actions, testid: 'acct-target-dialog' });
+    }
+    function graphHighestLabel() {
+        var s = graphSeries();
+        if (!s.points.length)
+            return '';
+        var best = null;
+        for (const p of s.points)
+            if (!best || p.v > best.v)
+                best = p;
+        return acctT('highest') + ': ' + acctMoney(best.v, currency) + ' · ' + acctDayShort(best.d);
+    }
+    function graphRangeDays() {
+        return range === 'w' ? 7 : range === 'm' ? 30 : range === 'm6' ? 182 : 365;
+    }
+    function graphSeries() {
+        var days = graphRangeDays();
+        var end = acctToday();
+        var start = acctShift(end, -(days - 1));
+        var baseline = 0;
+        var perDay = new Map();
+        for (const e of entriesFor(currency)) {
+            if (e.kind === 'debt')
+                continue;
+            if (e.date < start) {
+                baseline += acctAmountOf(e);
+                continue;
+            }
+            if (e.date > end)
+                continue;
+            perDay.set(e.date, __nn(perDay.get(e.date), 0) + acctAmountOf(e));
+        }
+        var points = [];
+        var run = baseline;
+        for (var i = 0; i < days; i++) {
+            var d = acctShift(start, i);
+            run += __nn(perDay.get(d), 0);
+            points.push({ d: d, v: run });
+        }
+        return { points: points, start: start, end: end };
+    }
+    function cssVar(name, fallback) {
+        try {
+            var v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+            return v || fallback;
+        }
+        catch (e) {
+            return fallback;
+        }
+    }
+    function drawGraph() {
+        var canvas = scroller.querySelector('canvas');
+        if (!canvas)
+            return;
+        var g = canvas.getContext('2d');
+        if (!g)
+            return;
+        var w = canvas.clientWidth || scroller.clientWidth || 320;
+        var hgt = 180;
+        var dpr = window.devicePixelRatio || 1;
+        if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(hgt * dpr)) {
+            canvas.width = Math.round(w * dpr);
+            canvas.height = Math.round(hgt * dpr);
+        }
+        g.setTransform(1, 0, 0, 1, 0, 0);
+        g.clearRect(0, 0, canvas.width, canvas.height);
+        g.scale(dpr, dpr);
+        var s = graphSeries();
+        var pts = s.points;
+        if (!pts.length)
+            return;
+        var pad = { l: 8, r: 8, t: 10, b: 16 };
+        var lo = pts[0].v, hi = pts[0].v;
+        for (const p of pts) {
+            if (p.v < lo)
+                lo = p.v;
+            if (p.v > hi)
+                hi = p.v;
+        }
+        if (hi - lo < 1) {
+            hi += 1;
+            lo -= 1;
+        }
+        var x = (i) => pad.l + (i * (w - pad.l - pad.r)) / (pts.length - 1);
+        var y = (v) => pad.t + ((hi - v) * (hgt - pad.t - pad.b)) / (hi - lo);
+        var grid = cssVar('--border', '#E2E4E9');
+        var muted = cssVar('--muted', '#5B6270');
+        var accent = cssVar('--accent', '#0B8F63');
+        g.strokeStyle = grid;
+        g.lineWidth = 1;
+        g.fillStyle = muted;
+        g.font = '10px sans-serif';
+        for (var k = 0; k < 3; k++) {
+            var vv = lo + ((hi - lo) * k) / 2;
+            var yy = Math.round(y(vv)) + 0.5;
+            g.beginPath();
+            g.moveTo(pad.l, yy);
+            g.lineTo(w - pad.r, yy);
+            g.stroke();
+            g.textAlign = 'left';
+            g.fillText(acctMoney(vv, currency).replace(/\s?[A-Z]{3}\s?/, ' '), pad.l + 2, yy - 3);
+        }
+        g.beginPath();
+        for (var i = 0; i < pts.length; i++) {
+            var px = x(i), py = y(pts[i].v);
+            if (i === 0)
+                g.moveTo(px, py);
+            else
+                g.lineTo(px, py);
+        }
+        g.strokeStyle = accent;
+        g.lineWidth = 2;
+        g.lineJoin = 'round';
+        g.stroke();
+        g.lineTo(x(pts.length - 1), hgt - pad.b);
+        g.lineTo(x(0), hgt - pad.b);
+        g.closePath();
+        g.globalAlpha = 0.12;
+        g.fillStyle = accent;
+        g.fill();
+        g.globalAlpha = 1;
+        var best = pts[0], bi = 0;
+        for (var j = 0; j < pts.length; j++) {
+            if (pts[j].v > best.v) {
+                best = pts[j];
+                bi = j;
+            }
+        }
+        g.beginPath();
+        g.arc(x(bi), y(best.v), 4, 0, Math.PI * 2);
+        g.fillStyle = accent;
+        g.fill();
+        g.strokeStyle = cssVar('--surface', '#FFFFFF');
+        g.lineWidth = 2;
+        g.stroke();
+        g.fillStyle = muted;
+        g.font = '10px sans-serif';
+        g.textAlign = 'left';
+        g.fillText(acctDayShort(s.start), pad.l, hgt - 4);
+        g.textAlign = 'right';
+        g.fillText(acctDayShort(s.end), w - pad.r, hgt - 4);
+    }
+    function entrySheet(existing, kind) {
+        var k = existing ? existing.kind : kind;
+        var sign = existing && existing.kind === 'adjust' && existing.amount < 0 ? 'minus' : 'plus';
+        var amount = h('input', {
+            type: 'number', min: '0', step: '0.01', inputmode: 'decimal', placeholder: '0.00',
+            value: existing && existing.kind !== 'adjust' ? String(existing.amount) : '',
+            'data-testid': 'acct-amount', 'data-autofocus': true
+        });
+        var dateIn = h('input', {
+            type: 'date', value: existing ? existing.date : acctToday(),
+            max: acctToday(), 'data-testid': 'acct-date'
+        });
+        var noteIn = h('textarea', { maxlength: '500', 'data-testid': 'acct-note', placeholder: acctT('note') });
+        if (existing)
+            noteIn.value = existing.note;
+        var itemsWrap = h('div', { class: 'acct-items' });
+        var itemsTotalEl = h('div', { class: 'acct-total' }, h('span', { text: acctT('total') }), h('b', { dir: 'ltr', text: acctMoney(0, currency) }));
+        var items = [];
+        var kindChips = {};
+        var signChips = {};
+        var err = h('p', { class: 'field-error', role: 'alert', 'data-testid': 'acct-error', hidden: true });
+        function showErr(msg) {
+            err.textContent = msg;
+            err.hidden = false;
+        }
+        function itemsTotal() {
+            var t = 0;
+            for (const it of items)
+                t += it.qty() * it.price();
+            return t;
+        }
+        function refreshItemsUi() {
+            itemsTotalEl.replaceChildren(h('span', { text: acctT('total') }), h('b', { dir: 'ltr', text: acctMoney(itemsTotal(), currency) }));
+            var useItems = k === 'expense' && items.length > 0;
+            amount.readOnly = useItems;
+            if (useItems)
+                amount.value = String(Math.round(itemsTotal() * 100) / 100);
+        }
+        function addItemRow(it) {
+            var name = h('input', { type: 'text', maxlength: '120', placeholder: acctT('itemName'), value: it ? it.name : '', 'data-testid': 'acct-item-name' });
+            var qty = h('input', { type: 'number', min: '1', step: '1', inputmode: 'numeric', value: it ? String(it.qty) : '1', 'data-testid': 'acct-item-qty' });
+            var price = h('input', { type: 'number', min: '0', step: '0.01', inputmode: 'decimal', placeholder: '0.00', value: it ? String(it.price) : '', 'data-testid': 'acct-item-price' });
+            var row = h('div', { class: 'acct-item' }, name, qty, price,
+                h('button', { type: 'button', class: 'icon-btn', 'aria-label': acctT('delete'), onclick: () => {
+                    var ix = items.indexOf(rec);
+                    if (ix !== -1)
+                        items.splice(ix, 1);
+                    row.replaceChildren();
+                    refreshItemsUi();
+                } }, icon('trash', 16)));
+            var rec = {
+                name: () => name.value.trim(),
+                qty: () => Math.max(1, Math.floor(Number(qty.value) || 1)),
+                price: () => Number(price.value) || 0,
+                el: row
+            };
+            items.push(rec);
+            itemsWrap.appendChild(row);
+            var upd = () => refreshItemsUi();
+            qty.addEventListener('input', upd);
+            price.addEventListener('input', upd);
+            refreshItemsUi();
+        }
+        function kindBtns() {
+            var kinds = [['income', 'addIncome', 'income'], ['expense', 'addExpense', 'expense'], ['adjust', 'addAdjust', 'adjust'], ['debt', 'addDebt', 'debt']];
+            var bar = h('div', { class: 'acct-kinds', role: 'group', 'aria-label': acctT('newEntry') });
+            for (const pair of kinds) {
+                var b = h('button', {
+                    type: 'button', class: 'chip', 'data-testid': 'acct-kind-' + pair[0],
+                    onclick: () => { k = pair[0]; markKinds(); rebuildAmountArea(); }
+                }, icon(acctKindIcon(pair[0]), 14), h('span', { text: acctT(pair[1]) }));
+                kindChips[pair[0]] = b;
+                bar.appendChild(b);
+            }
+            var markKinds = () => {
+                Object.keys(kindChips).forEach((key) => {
+                    var on = key === k;
+                    kindChips[key].className = 'chip' + (on ? ' on' : '');
+                    kindChips[key].setAttribute('aria-pressed', String(on));
+                });
+            };
+            markKinds();
+            return bar;
+        }
+        var amountArea = h('div', { class: 'acct-form' });
+        function rebuildAmountArea() {
+            amountArea.replaceChildren();
+            if (k === 'adjust') {
+                var signs = h('div', { class: 'acct-kinds', role: 'group' });
+                var mk = (key, label) => {
+                    var b = h('button', {
+                        type: 'button', class: 'chip', 'data-testid': 'acct-sign-' + key,
+                        onclick: () => { sign = key; markSigns(); }
+                    }, h('span', { text: label }));
+                    signChips[key] = b;
+                    signs.appendChild(b);
+                };
+                mk('plus', acctT('plus'));
+                mk('minus', acctT('minus'));
+                var markSigns = () => {
+                    Object.keys(signChips).forEach((key) => {
+                        var on = key === sign;
+                        signChips[key].className = 'chip' + (on ? ' on' : '');
+                        signChips[key].setAttribute('aria-pressed', String(on));
+                    });
+                };
+                markSigns();
+                amountArea.appendChild(signs);
+            }
+            if (k === 'expense')
+                amountArea.appendChild(h('div', { class: 'acct-field' }, h('label', { text: acctT('items') }), itemsWrap,
+                    h('button', { type: 'button', class: 'btn ghost', 'data-testid': 'acct-item-add', onclick: () => addItemRow(null) }, icon('items', 14), acctT('addItem')),
+                    itemsTotalEl));
+            amountArea.appendChild(h('div', { class: 'acct-field' }, h('label', { text: acctT('amount') + ' · ' + currency }),
+                h('div', { class: 'acct-money' }, h('span', { class: 'cur', text: ACCT_SYMBOLS[currency] }), amount)));
+        }
+        var body = h('div', { class: 'form acct-form' },
+            kindBtns(),
+            h('div', { class: 'acct-field' }, h('label', { text: acctT('date') }), dateIn),
+            amountArea,
+            h('div', { class: 'acct-field' }, h('label', { text: acctT('note') }), noteIn),
+            err);
+        if (existing && existing.kind === 'expense' && existing.items.length) {
+            for (const it of existing.items)
+                addItemRow(it);
+        }
+        rebuildAmountArea();
+        var actions = [];
+        if (existing) {
+            actions.push({
+                label: acctT('delete'), danger: true, testid: 'acct-delete',
+                run: async () => {
+                    await store.deleteAccountEntry(existing.id);
+                    toast(acctT('deleted'));
+                    return true;
+                }
+            });
+        }
+        actions.push({ label: acctT('cancel'), testid: 'acct-cancel' });
+        actions.push({
+            label: acctT('save'), primary: true, testid: 'acct-save',
+            run: async () => {
+                var d = dateIn.value;
+                if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) {
+                    showErr(acctT('errDate'));
+                    return false;
+                }
+                if (d > acctToday()) {
+                    showErr(acctT('errFuture'));
+                    return false;
+                }
+                var v = Math.round((Number(amount.value) || 0) * 100) / 100;
+                if (k === 'adjust') {
+                    v = Math.abs(v) * (sign === 'minus' ? -1 : 1);
+                }
+                if (v === 0) {
+                    showErr(acctT('errAmount'));
+                    return false;
+                }
+                var cleanItems = [];
+                if (k === 'expense') {
+                    for (const it of items) {
+                        if (!it.name() && it.price() === 0)
+                            continue;
+                        if (!it.name() && it.price() !== 0) {
+                            showErr(acctT('errItem'));
+                            return false;
+                        }
+                        cleanItems.push({ name: it.name(), qty: it.qty(), price: it.price() });
+                    }
+                    if (cleanItems.length) {
+                        var t2 = 0;
+                        for (const it of cleanItems)
+                            t2 += it.qty * it.price;
+                        v = Math.round(t2 * 100) / 100;
+                        if (v === 0) {
+                            showErr(acctT('errAmount'));
+                            return false;
+                        }
+                    }
+                }
+                var e = {
+                    id: existing ? existing.id : uid(),
+                    kind: k,
+                    currency: currency,
+                    amount: v,
+                    items: cleanItems,
+                    date: d,
+                    note: noteIn.value.trim(),
+                    createdAt: existing ? existing.createdAt : clock.now(),
+                    updatedAt: clock.now()
+                };
+                await store.saveAccountEntry(e);
+                toast(acctT('saved'));
+                return true;
+            }
+        });
+        dialog({ title: existing ? acctT('editEntry') : acctT('newEntry'), body, actions, testid: 'acct-entry-dialog' });
+    }
+    buildBody();
+    window.addEventListener('resize', onResize);
+    return {
+        el: el,
+        update() { rerender(); },
+        dispose() { window.removeEventListener('resize', onResize); }
+    };
+}
+
+
+/* =====================================================================
+   Google Drive sync (Phase 3 / v2.0.0). Offline-first: local data is the
+   source of truth; Java moves one JSON snapshot to/from the app's private
+   Drive appDataFolder. Merge = per-record newer-wins by updatedAt, with
+   tombstones for deletions. Settings rows are local-wins (remote fills
+   only if missing). Only active inside the APK (NotisAndroid bridge).
+   ===================================================================== */
+Object.assign(ACCT_STR.en, {
+    syncTitle: 'Google Drive sync', signIn: 'Sign in with Google', signOut: 'Sign out',
+    syncNow: 'Sync now', signedInAs: 'Signed in as', notSignedIn: 'Not signed in',
+    lastSync: 'Last sync', neverSynced: 'Never synced', syncing: 'Syncing…',
+    offlineSync: 'Offline — it will sync when internet returns',
+    syncFail: 'Sync failed', syncDone: 'Backup synced', restoreDone: 'Backup restored to this phone',
+    signInFirst: 'Sign in with Google in Settings first', emptyRemote: 'Nothing on Drive yet — created a fresh backup',
+    tooLarge: 'Some very large files were skipped so the backup stays safe', seeReadme: 'Drive sync works inside the Android app — setup steps are in the README on the project page',
+    signFail: 'Sign-in did not complete'
+});
+Object.assign(ACCT_STR.ur, {
+    syncTitle: 'گوگل ڈرائیو سینک', signIn: 'گوگل سے سائن اِن کریں', signOut: 'سائن اَوٹ',
+    syncNow: 'ابھی سینک کریں', signedInAs: 'سائن اِن ہے', notSignedIn: 'سائن اِن نہیں ہے',
+    lastSync: 'آخری سینک', neverSynced: 'ابھی تک سینک نہیں ہوا', syncing: 'سینک ہو رہا ہے…',
+    offlineSync: 'آف لائن ہے — انٹرنیٹ آنے پر خود سینک ہو جائے گا',
+    syncFail: 'سینک ناکام رہا', syncDone: 'بیک اپ سینک ہو گیا', restoreDone: 'بیک اپ اِس فون پر بحال ہو گیا',
+    signInFirst: 'پہلے سیٹنگز میں گوگل سے سائن اِن کریں', emptyRemote: 'ڈرائیو پر ابھی کچھ نہیں تھا — نیا بیک اپ بنا دیا',
+    tooLarge: 'بہت بڑی فائلیں چھوڑ دی گئیں تاکہ بیک اپ محفوظ رہے', seeReadme: 'ڈرائیو سینک اینڈرائیڈ ایپ کے اندر کام کرتا ہے — سیٹ اپ کے مراحل پروجیکٹ پیج کے README میں ہیں',
+    signFail: 'سائن اِن مکمل نہیں ہوا'
+});
+const SYNC_CAP_PER_FILE = 8 * 1024 * 1024;
+const SYNC_CAP_TOTAL = 40 * 1024 * 1024;
+const SYNC_AUTO_MIN_GAP = 60 * 1000;
+const SYNC_DEBOUNCE = 45 * 1000;
+const syncEngine = {
+    signedIn: false, account: '', busy: false, lastAuto: 0, debounceTimer: null,
+    buf: '', bufLen: -1, warnedLarge: false, applying: false,
+    statusText: '', statusEl: null
+};
+function sanitizeSyncState(raw) {
+    var s = { byId: {}, tombstones: {}, lastSyncedAt: 0 };
+    if (!isObj(raw))
+        return s;
+    var map = (v) => {
+        var out = {};
+        if (isObj(v)) {
+            for (var k in v) {
+                var n = Number(v[k]);
+                if (typeof k === 'string' && k && isFinite(n) && n >= 0)
+                    out[k] = n;
+            }
+        }
+        return out;
+    };
+    s.byId = map(raw.byId);
+    s.tombstones = map(raw.tombstones);
+    var ls = Number(raw.lastSyncedAt);
+    if (isFinite(ls) && ls >= 0)
+        s.lastSyncedAt = ls;
+    return s;
+}
+function syncStampOf(rec) {
+    if (!isObj(rec))
+        return 0;
+    var a = Number(rec.updatedAt);
+    var b = Number(rec.createdAt);
+    if (isFinite(a) && a > 0)
+        return a;
+    if (isFinite(b) && b > 0)
+        return b;
+    return 0;
+}
+/**
+ * Pure merge resolver. local/remote are maps id -> { stamp, rec, gone }
+ * where gone entries represent tombstones. Returns the merged map plus
+ * the surviving tombstones. Newest stamp wins; ties prefer local.
+ */
+function resolveMerge(local, remote) {
+    var ids = {};
+    var k;
+    for (k in local) ids[k] = true;
+    for (k in remote) ids[k] = true;
+    var out = {};
+    for (k in ids) {
+        var l = local[k] || null;
+        var r = remote[k] || null;
+        var ls = l ? l.stamp : 0;
+        var rs = r ? r.stamp : 0;
+        var winner;
+        if (l && r) {
+            winner = ls >= rs ? l : r;
+        } else if (l) {
+            winner = l;
+        } else {
+            winner = r;
+        }
+        out[k] = { stamp: winner.stamp, rec: winner.rec, gone: winner.gone === true };
+    }
+    return out;
+}
+function blobToDataUrl(blob) {
+    return new Promise((resolve) => {
+        try {
+            var r = new FileReader();
+            r.onload = () => resolve(String(r.result || ''));
+            r.onerror = () => resolve('');
+            r.readAsDataURL(blob);
+        }
+        catch (e) {
+            resolve('');
+        }
+    });
+}
+function dataUrlToBlob(s) {
+    try {
+        var parts = String(s).split(',');
+        var mime = 'application/octet-stream';
+        var m = (parts[0] || '').match(/^data:([^;]+)/);
+        if (m)
+            mime = m[1];
+        var bin = atob(parts[1] || '');
+        var bytes = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++)
+            bytes[i] = bin.charCodeAt(i);
+        return new Blob([bytes], { type: mime });
+    }
+    catch (e) {
+        return null;
+    }
+}
+async function buildSyncSnapshot() {
+    var device = 'phone';
+    try {
+        if (window.NotisAndroid)
+            device = String(window.NotisAndroid.driveInfo() || device);
+    }
+    catch (e) { /* keep default */ }
+    var plainAttachments = [];
+    var totalBlobBytes = 0;
+    for (const a of store.attachments.values()) {
+        var rec = {
+            id: a.id, noteId: a.noteId, kind: a.kind, mime: a.mime,
+            createdAt: a.createdAt, updatedAt: __nn(a.updatedAt, a.createdAt)
+        };
+        if (a.durationMs)
+            rec.durationMs = a.durationMs;
+        if (typeof a.transcript === 'string')
+            rec.transcript = a.transcript;
+        if (a.drawing)
+            rec.drawing = a.drawing;
+        if (a.kind !== 'drawing' && a.blob && a.blob.size) {
+            if (a.blob.size > SYNC_CAP_PER_FILE || totalBlobBytes + a.blob.size > SYNC_CAP_TOTAL) {
+                syncEngine.warnedLarge = true;
+                continue;
+            }
+            var url = await blobToDataUrl(a.blob);
+            if (!url)
+                continue;
+            totalBlobBytes += a.blob.size;
+            rec.dataUrl = url;
+        }
+        plainAttachments.push(rec);
+    }
+    var plainNotes = [];
+    for (const n of store.notes.values()) {
+        var c = {};
+        for (var key in n) {
+            if (key === 'urls')
+                continue;
+            c[key] = n[key];
+        }
+        plainNotes.push(c);
+    }
+    var snap = {
+        v: 1,
+        exportedAt: clock.now(),
+        device: device,
+        records: {
+            notes: plainNotes,
+            labels: [...store.labels.values()],
+            attachments: plainAttachments,
+            accountEntries: [...store.accountEntries.values()]
+        },
+        tombstones: sanitizeSyncState(store.syncState).tombstones,
+        settings: {
+            settings: store.settings,
+            accountSettings: store.accountSettings
+        }
+    };
+    return JSON.stringify(snap);
+}
+function localSnapOfStore() {
+    var out = { records: {}, tombstones: {} };
+    var put = (map, extraStamp) => {
+        for (const rec of map.values()) {
+            out.records[rec.id] = { stamp: syncStampOf(rec) || extraStamp, rec: rec, gone: false };
+        }
+    };
+    put(store.notes);
+    put(store.labels);
+    put(store.accountEntries);
+    for (const a of store.attachments.values()) {
+        out.records[a.id] = { stamp: __nn(a.updatedAt, a.createdAt) || a.createdAt, rec: a, gone: false };
+    }
+    var st = sanitizeSyncState(store.syncState);
+    out.tombstones = st.tombstones;
+    return out;
+}
+function localSnapAsGone() {
+    var local = localSnapOfStore();
+    for (var id in local.tombstones) {
+        if (!local.records[id])
+            local.records[id] = { stamp: local.tombstones[id], rec: null, gone: true };
+    }
+    return local;
+}
+function snapshotToMaps(snap) {
+    var now = clock.now();
+    var out = { records: {}, tombstones: {} };
+    if (!isObj(snap) || !isObj(snap.records))
+        return out;
+    var add = (list, kindOf) => {
+        if (!Array.isArray(list))
+            return;
+        for (const raw of list) {
+            var id = isObj(raw) ? raw.id : null;
+            if (typeof id !== 'string' || !id)
+                continue;
+            out.records[id] = { stamp: syncStampOf(raw), rec: raw, gone: false };
+        }
+    };
+    add(snap.records.notes);
+    add(snap.records.labels);
+    add(snap.records.attachments);
+    add(snap.records.accountEntries);
+    if (isObj(snap.tombstones)) {
+        for (var k in snap.tombstones) {
+            var n = Number(snap.tombstones[k]);
+            if (typeof k === 'string' && k && isFinite(n) && n >= 0)
+                out.tombstones[k] = n;
+        }
+    }
+    out.settings = snap.settings;
+    out.exportedAt = Number(snap.exportedAt) || 0;
+    return out;
+}
+async function applyMerged(merged, remoteSettings) {
+    syncEngine.applying = true;
+    try {
+        var changed = 0;
+        var inserts = { notes: [], labels: [], accountEntries: [], attachments: [] };
+        var deletes = { notes: [], labels: [], accountEntries: [], attachments: [] };
+        var rebuilt = { notes: {}, labels: {}, accountEntries: {} };
+        for (var id in merged) {
+            var e = merged[id];
+            if (e.gone)
+                continue;
+            var raw = e.rec;
+            if (!isObj(raw))
+                continue;
+            var kind;
+            if (raw.currency && raw.date && raw.amount !== undefined)
+                kind = 'accountEntries';
+            else if (raw.noteId)
+                kind = 'attachments';
+            else if (raw.labelIds !== undefined || raw.body !== undefined)
+                kind = 'notes';
+            else if (raw.name !== undefined)
+                kind = 'labels';
+            else
+                continue;
+            if (kind === 'accountEntries') {
+                var ae = sanitizeAccountEntry(raw, clock.now());
+                if (ae)
+                    rebuilt.accountEntries[id] = ae;
+            } else if (kind === 'notes') {
+                var nn = sanitizeNote(raw, clock.now());
+                if (nn)
+                    rebuilt.notes[id] = nn;
+            } else if (kind === 'labels') {
+                var lb = sanitizeLabel(raw, clock.now());
+                if (lb)
+                    rebuilt.labels[id] = lb;
+            }
+        }
+        var applyList = (map, rebuiltMap, storeName) => {
+            for (var id2 in rebuiltMap) {
+                var rec = rebuiltMap[id2];
+                var old = map.get(id2);
+                if (!old || old.updatedAt !== rec.updatedAt) {
+                    map.set(id2, rec);
+                    inserts[storeName].push(rec);
+                    changed++;
+                }
+            }
+            for (var id3 in merged) {
+                if (merged[id3].gone && map.has(id3)) {
+                    map.delete(id3);
+                    deletes[storeName].push(id3);
+                    changed++;
+                }
+            }
+        };
+        applyList(store.notes, rebuilt.notes, 'notes');
+        applyList(store.labels, rebuilt.labels, 'labels');
+        applyList(store.accountEntries, rebuilt.accountEntries, 'accountEntries');
+        // Attachments: blobs need a decode step; drawings carry strokes.
+        for (var id4 in merged) {
+            var e4 = merged[id4];
+            var old4 = store.attachments.get(id4);
+            if (e4.gone) {
+                if (old4) {
+                    store.attachments.delete(id4);
+                    deletes.attachments.push(id4);
+                    changed++;
+                }
+                continue;
+            }
+            var raw4 = e4.rec;
+            if (!isObj(raw4) || !raw4.noteId)
+                continue;
+            var stamp = syncStampOf(raw4);
+            if (old4 && (old4.updatedAt || old4.createdAt) >= stamp)
+                continue;
+            var candidate = {};
+            for (var f in raw4) {
+                if (f === 'dataUrl')
+                    continue;
+                candidate[f] = raw4[f];
+            }
+            if (raw4.kind === 'drawing') {
+                candidate.blob = new Blob([], { type: raw4.mime || 'application/json' });
+                var d4 = sanitizeAttachment(candidate, clock.now());
+                if (d4) {
+                    d4.updatedAt = stamp;
+                    store.attachments.set(id4, d4);
+                    inserts.attachments.push(d4);
+                    changed++;
+                }
+            } else if (typeof raw4.dataUrl === 'string' && raw4.dataUrl.indexOf('data:') === 0) {
+                var bl = dataUrlToBlob(raw4.dataUrl);
+                if (bl) {
+                    candidate.blob = bl;
+                    var d5 = sanitizeAttachment(candidate, clock.now());
+                    if (d5) {
+                        d5.updatedAt = stamp;
+                        store.attachments.set(id4, d5);
+                        inserts.attachments.push(d5);
+                        changed++;
+                    }
+                }
+            }
+        }
+        for (const rec of inserts.notes)
+            await store.storage.put('notes', rec);
+        for (const rec of inserts.labels)
+            await store.storage.put('labels', rec);
+        for (const rec of inserts.accountEntries)
+            await store.storage.put('accountEntries', rec);
+        for (const rec of inserts.attachments)
+            await store.storage.put('attachments', rec);
+        for (const storeName in deletes) {
+            for (const id5 of deletes[storeName]) {
+                try {
+                    await store.storage.remove(storeName, id5);
+                }
+                catch (e) { /* already gone */ }
+            }
+        }
+        // Settings: local wins; remote fills only if the local row is missing.
+        try {
+            if (!store.settings && remoteSettings && isObj(remoteSettings.settings))
+                store.settings = sanitizeSettings(remoteSettings.settings);
+            if (!store.accountSettings && remoteSettings && isObj(remoteSettings.accountSettings))
+                store.accountSettings = sanitizeAccountSettings(remoteSettings.accountSettings);
+        }
+        catch (e) { /* settings sync is best-effort */ }
+        var byId = {};
+        for (var id6 in merged) {
+            var e6 = merged[id6];
+            if (e6.gone)
+                store.syncState.tombstones[id6] = e6.stamp;
+            else
+                byId[id6] = e6.stamp;
+        }
+        store.syncState.byId = byId;
+        store.syncState.lastSyncedAt = clock.now();
+        try {
+            await store.storage.put('meta', { key: 'syncState', value: sanitizeSyncState(store.syncState) });
+        }
+        catch (e) { /* state is informational */ }
+        if (changed > 0)
+            store.emit();
+        return changed;
+    }
+    finally {
+        syncEngine.applying = false;
+    }
+}
+function syncSetStatus(text) {
+    syncEngine.statusText = text;
+    if (syncEngine.statusEl)
+        syncEngine.statusEl.textContent = text;
+}
+function syncNow(manual) {
+    try {
+        if (!window.NotisAndroid) {
+            if (manual)
+                toast(acctT('seeReadme'));
+            return;
+        }
+        if (!syncEngine.signedIn) {
+            if (manual)
+                toast(acctT('signInFirst'));
+            return;
+        }
+        if (syncEngine.busy) {
+            if (manual)
+                toast(acctT('syncing'));
+            return;
+        }
+        if (!navigator.onLine) {
+            if (manual)
+                toast(acctT('offlineSync'));
+            return;
+        }
+        syncEngine.busy = true;
+        syncEngine.buf = '';
+        syncEngine.bufLen = -1;
+        syncSetStatus(acctT('syncing'));
+        window.NotisAndroid.driveDownloadStart();
+    }
+    catch (e) {
+        syncEngine.busy = false;
+        syncSetStatus('');
+        if (manual)
+            toast(acctT('syncFail'));
+    }
+}
+async function syncFinishDownload(ok, info) {
+    if (!ok) {
+        syncEngine.busy = false;
+        syncSetStatus(acctT('syncFail'));
+        toast(acctT('syncFail') + ': ' + info, { testid: 'toast-error' });
+        return;
+    }
+    try {
+        var firstNote = false;
+        var remoteMaps;
+        if (info === 'empty' || !syncEngine.buf) {
+            firstNote = true;
+            remoteMaps = { records: {}, tombstones: {} };
+        } else {
+            var parsed = JSON.parse(syncEngine.buf);
+            remoteMaps = snapshotToMaps(parsed);
+        }
+        var local = localSnapAsGone();
+        for (var idR in remoteMaps.tombstones) {
+            if (!remoteMaps.records[idR])
+                remoteMaps.records[idR] = { stamp: remoteMaps.tombstones[idR], rec: null, gone: true };
+        }
+        var merged = resolveMerge(local.records, remoteMaps.records);
+        var tombs = {};
+        for (var id2 in merged) {
+            if (merged[id2].gone)
+                tombs[id2] = merged[id2].stamp;
+        }
+        var changed = await applyMerged(merged, remoteMaps.settings || null);
+        var payload = await buildSyncSnapshot();
+        var total = Math.ceil(payload.length / 200000);
+        for (var i = 0; i < total; i++)
+            window.NotisAndroid.driveUploadChunk(i + 1, total, payload.slice(i * 200000, (i + 1) * 200000));
+        if (firstNote)
+            toast(acctT('emptyRemote'));
+    }
+    catch (e) {
+        syncEngine.busy = false;
+        syncSetStatus(acctT('syncFail'));
+        toast(acctT('syncFail') + ': ' + (e instanceof Error ? e.message : String(e)), { testid: 'toast-error' });
+    }
+}
+async function syncFinishUpload(ok, info) {
+    syncEngine.busy = false;
+    if (!ok) {
+        syncSetStatus(acctT('syncFail'));
+        toast(acctT('syncFail') + ': ' + info, { testid: 'toast-error' });
+        return;
+    }
+    syncSetStatus(acctT('lastSync') + ': ' + new Date(clock.now()).toLocaleTimeString());
+    toast(acctT('syncDone'));
+    if (syncEngine.warnedLarge)
+        toast(acctT('tooLarge'), { ms: 6000, testid: 'toast-warning' });
+}
+function scheduleAutoSync() {
+    if (syncEngine.applying || syncEngine.busy || !syncEngine.signedIn)
+        return;
+    if (syncEngine.debounceTimer)
+        clearTimeout(syncEngine.debounceTimer);
+    syncEngine.debounceTimer = setTimeout(() => {
+        syncEngine.debounceTimer = null;
+        var now = clock.now();
+        if (!syncEngine.signedIn || syncEngine.busy || !navigator.onLine)
+            return;
+        if (now - syncEngine.lastAuto < SYNC_AUTO_MIN_GAP)
+            return;
+        syncEngine.lastAuto = now;
+        syncNow(false);
+    }, SYNC_DEBOUNCE);
+}
+if (window.NotisAndroid) {
+    window.NotisSync = {
+        onStatus(s) {
+            try {
+                var o = JSON.parse(s);
+                var was = syncEngine.signedIn;
+                syncEngine.signedIn = o.signedIn === true;
+                syncEngine.account = o.account || '';
+                syncSetStatus(syncEngine.signedIn
+                    ? acctT('signedInAs') + ' ' + syncEngine.account
+                    : acctT('notSignedIn'));
+                if (syncEngine.signedIn && !was)
+                    scheduleAutoSync();
+            }
+            catch (e) { /* ignore */ }
+        },
+        onSignedIn() {
+            syncEngine.signedIn = true;
+            scheduleAutoSync();
+        },
+        onSignError(msg) {
+            toast(acctT('signFail') + ' — ' + msg, { testid: 'toast-error' });
+        },
+        onDriveBegin(totalLen) {
+            syncEngine.buf = '';
+            syncEngine.bufLen = Number(totalLen) || -1;
+        },
+        onDriveChunk(chunk) {
+            syncEngine.buf += String(chunk);
+        },
+        onDriveResult(kind, ok, info) {
+            if (kind === 'download')
+                void syncFinishDownload(ok === true, info);
+            else if (kind === 'upload')
+                void syncFinishUpload(ok === true, info);
+        }
+    };
+    window.addEventListener('online', scheduleAutoSync);
+    store.subscribe(() => scheduleAutoSync());
+    try {
+        window.NotisAndroid.driveStatus();
+    }
+    catch (e) { /* status stays off */ }
+}
+
 // ---- main.js ----
 
 
@@ -4560,7 +5993,7 @@ let lastErrorToast = 0;
 function softError(e) {
     console.error(e);
     if (!window.__notisBooted) {
-        window.__notisFail?.(e instanceof Error ? e.message : String(e));
+        if (window.__notisFail) window.__notisFail(e instanceof Error ? e.message : String(e));
         return;
     }
     const now = Date.now();
@@ -4569,7 +6002,7 @@ function softError(e) {
     lastErrorToast = now;
     toast('Something went wrong. Your notes are safe.', { testid: 'toast-error' });
 }
-window.addEventListener('error', (ev) => softError(ev.error ?? ev.message));
+window.addEventListener('error', (ev) => softError(__nn(ev.error, ev.message)));
 window.addEventListener('unhandledrejection', (ev) => softError(ev.reason));
 async function boot() {
     const root = document.getElementById('app');
@@ -4587,7 +6020,7 @@ async function boot() {
     await recoverDraft();
     mountShell(root);
     window.__notisBooted = true;
-    document.getElementById('boot')?.remove();
+    var __bootEl = document.getElementById('boot'); if (__bootEl) __bootEl.remove();
     if (store.loadWarnings.length)
         toast('Some saved data could not be read and was skipped.', { ms: 6000, testid: 'toast-warning' });
     startAlerts();
@@ -4622,11 +6055,11 @@ function ensureIcon() {
             link.href = url;
         }
     }
-    catch { /* icon is optional */ }
+    catch (__cbe) { /* icon is optional */ }
 }
 boot().catch((e) => {
     console.error(e);
-    window.__notisFail?.(e instanceof Error ? e.message : String(e));
+    if (window.__notisFail) window.__notisFail(e instanceof Error ? e.message : String(e));
 });
 
 })();
@@ -4635,11 +6068,93 @@ boot().catch((e) => {
 <script>
 // Service worker: makes Notis installable and usable offline.
 // Only runs on http(s) origins; opening the file directly still works.
-if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+// Inside the Android APK (NotisAndroid bridge present) the app shell is
+// served from local assets, so the service worker is unnecessary and can
+// interfere with the WebView asset interception on some WebView versions.
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !window.NotisAndroid) {
   window.addEventListener('load', function () {
     navigator.serviceWorker.register('sw.js').catch(function () { /* offline support is optional */ });
   });
 }
+</script>
+<script id="apk-bridge">
+(function(){
+  const STR = {
+    en: { version: 'Version', language: 'Language: English / اردو', checkUpdates: 'Check for updates', offlineNote: 'In this version everything stays on this device. No account, no tracking.', updateTitle: 'New update available', updateBody: 'Open the download page, then install the new version over this one.', updateBtn: 'Update', closeBtn: 'Not now', checking: 'Checking for updates', upToDate: 'You are on the latest version', offline: 'Connect to the internet to check for updates', dismissed: 'Update notice hidden' },
+    ur: { version: 'ورژن', language: 'زبان: اردو / English', checkUpdates: 'اپ ڈیٹ چیک کریں', offlineNote: 'اِس ورژن میں سب کچھ آپ کے فون پر رہتا ہے۔ کوئی اکاؤنٹ نہیں، کوئی نگرانی نہیں۔', updateTitle: 'نیا اپ ڈیٹ دستیاب ہے', updateBody: 'ڈاؤن لوڈ صفحہ کھولیں، پھر نیا ورژن اِسی کے اوپر انسٹال کریں۔', updateBtn: 'اپ ڈیٹ کریں', closeBtn: 'ابھی نہیں', checking: 'اپ ڈیٹ چیک ہو رہا ہے', upToDate: 'آپ کے پاس تازہ ترین ورژن ہے', offline: 'چیک کرنے کے لیے انٹرنیٹ سے جڑیں', dismissed: 'اپ ڈیٹ کا نوٹس چھپا دیا گیا' }
+  };
+  let lang = localStorage.getItem('notis_apk_lang') || 'en';
+  let dismissed = false;
+  let available = false;
+  function t(k) { return (STR[lang] || STR.en)[k]; }
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ur' ? 'rtl' : 'ltr';
+    const dot = document.querySelector('.apk-dot');
+    if (dot) dot.style.display = (available && !dismissed) ? 'inline-block' : 'none';
+  }
+  function showDialog() {
+    document.querySelectorAll('.apk-update-dialog').forEach(e => e.remove());
+    const box = document.createElement('div');
+    box.className = 'apk-update-dialog';
+    const card = document.createElement('div');
+    card.className = 'apk-update-card';
+    const h = document.createElement('h2'); h.textContent = t('updateTitle');
+    const p = document.createElement('p'); p.textContent = t('updateBody');
+    const actions = document.createElement('div'); actions.className = 'apk-update-actions';
+    const later = document.createElement('button'); later.type='button'; later.className='btn'; later.textContent = t('closeBtn'); later.onclick = () => box.remove();
+    const go = document.createElement('button'); go.type='button'; go.className='btn primary'; go.textContent = t('updateBtn'); go.onclick = () => { if (window.NotisAndroid) window.NotisAndroid.openReleases(); else window.open('https://github.com/arbabtalha/notes/releases/latest', '_blank'); box.remove(); };
+    actions.appendChild(later); actions.appendChild(go);
+    card.appendChild(h); card.appendChild(p); card.appendChild(actions); box.appendChild(card);
+    document.body.appendChild(box);
+  }
+  window.NotisAPK = {
+    t,
+    toggleLanguage() { lang = lang === 'en' ? 'ur' : 'en'; localStorage.setItem('notis_apk_lang', lang); applyLang(); location.reload(); },
+    dismissDot() { dismissed = true; applyLang(); if (window.NotisAndroid) window.NotisAndroid.dismissUpdateDot(); },
+    refreshDot(has) { available = !!has; if (!has) dismissed = false; applyLang(); },
+    checkUpdates() {
+      if (!navigator.onLine) { alert(t('offline')); return; }
+      if (window.NotisAndroid) { window.NotisAndroid.checkUpdates(); return; }
+      if (typeof fetch !== 'function') { alert(t('offline')); return; }
+      fetch('./version.json?ts=' + Date.now())
+        .then((r) => { if (!r || !r.ok) throw new Error('bad status'); return r.json(); })
+        .then((meta) => {
+          var remote = (meta && typeof meta.version === 'string') ? meta.version : '';
+          window.NotisAPK.onUpdateResult(remote !== '' && remote !== APP_VERSION, true, navigator.onLine);
+        })
+        .catch(() => { alert(t('offline')); });
+    },
+    onUpdateResult(has, showPopup, online) {
+      available = !!has;
+      if (!has) dismissed = false;
+      applyLang();
+      if (showPopup) {
+        if (!online) alert(t('offline'));
+        else if (has) showDialog();
+        else alert(t('upToDate'));
+      }
+    }
+  };
+  applyLang();
+  if (window.NotisAndroid) window.NotisAPK.refreshDot(window.NotisAndroid.hasUpdate());
+  // Self-healing for phones that ran v1.0.0: that version registered a
+  // service worker on this origin, which can bypass the app's local asset
+  // serving. The APK serves everything from assets, so remove any leftover
+  // registration and its caches. Never runs in the browser (PWA) context.
+  if (window.NotisAndroid) {
+    if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+      navigator.serviceWorker.getRegistrations().then(function (regs) {
+        regs.forEach(function (r) { r.unregister(); });
+      }).catch(function () { /* optional */ });
+    }
+    if (window.caches && caches.keys) {
+      caches.keys().then(function (keys) {
+        keys.forEach(function (k) { caches.delete(k); });
+      }).catch(function () { /* optional */ });
+    }
+  }
+})();
 </script>
 </body>
 </html>
