@@ -89,7 +89,9 @@ updates** compares this copy against `version.json`.
 4. **APIs & Services → Credentials → Create credentials → OAuth client ID** →
    type **Android**:
    - Package name: `com.arbabtalha.notis`
-   - SHA-1 fingerprint: `87C168B57310B079F3136A9DA717D5F1ACAE1487A315E7E0074F8B42C3A1677A`
+   - SHA-1 fingerprint: `ACF3DCE831FFC9E04169A2ADE9424C6D6100C621`
+     (colon form: `AC:F3:DC:E8:31:FF:C9:E0:41:69:A2:AD:E9:42:4C:6D:61:00:C6:21`)
+   - SHA-256 fingerprint: `87C168B57310B079F3136A9DA717D5F1ACAE1487A315E7E0074F8B42C3A1677A`
      (colon form: `87:C1:68:B5:73:10:B0:79:F3:13:6A:9D:A7:17:D5:F1:AC:AE:14:87:A3:15:E7:E0:07:4F:8B:42:C3:A1:67:7A`)
    - No client secret is needed for Android clients; nothing secret goes in the repo.
 5. Install the latest Notis APK → Settings → **Sign in with Google** → pick the
