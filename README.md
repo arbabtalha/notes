@@ -73,6 +73,11 @@ stays on the phone first; when the phone is online it syncs a private backup to
 the signed-in user's own Google Drive **app folder** (invisible to other apps
 and not shared). Merge rule per record: the newer edit wins; deletions sync too.
 
+The GitHub Pages web app (this repo's `index.html`) ships the same app shell,
+so it has the same screens, including the Drive section. In the browser the
+Drive buttons say that sync runs inside the Android APK, and **Check for
+updates** compares this copy against `version.json`.
+
 ### One-time setup (Google account owner)
 
 1. Go to https://console.cloud.google.com/ → create a project (any name, e.g. **Notis**).
