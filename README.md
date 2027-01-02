@@ -65,6 +65,34 @@ The same app ships as a signed Android APK (Android 8.1 / API 27 and newer).
 - Build pipeline: `.github/workflows/build-apk.yml` builds and signs the APK
   from `Notis_APK_Phase1.zip` on every push that touches it.
 
+## Google Drive sync (v2.0.0)
+
+Inside the APK, Settings has a **Google Drive sync** section and the menu has
+**Sync now**. Everything (notes, lists, drawings, voice memos, daily account)
+stays on the phone first; when the phone is online it syncs a private backup to
+the signed-in user's own Google Drive **app folder** (invisible to other apps
+and not shared). Merge rule per record: the newer edit wins; deletions sync too.
+
+### One-time setup (Google account owner)
+
+1. Go to https://console.cloud.google.com/ → create a project (any name, e.g. **Notis**).
+2. **APIs & Services → Library** → search **Google Drive API** → **Enable**.
+3. **APIs & Services → OAuth consent screen** → External → fill the app name
+   (**Notis**) and support email → add the scope
+   `https://www.googleapis.com/auth/drive.appdata` → add your own Gmail address
+   under **Test users** → Save. (Testing mode is enough for personal use.)
+4. **APIs & Services → Credentials → Create credentials → OAuth client ID** →
+   type **Android**:
+   - Package name: `com.arbabtalha.notis`
+   - SHA-1 fingerprint: `87C168B57310B079F3136A9DA717D5F1ACAE1487A315E7E0074F8B42C3A1677A`
+     (colon form: `87:C1:68:B5:73:10:B0:79:F3:13:6A:9D:A7:17:D5:F1:AC:AE:14:87:A3:15:E7:E0:07:4F:8B:42:C3:A1:67:7A`)
+   - No client secret is needed for Android clients; nothing secret goes in the repo.
+5. Install the latest Notis APK → Settings → **Sign in with Google** → pick the
+   account → **Sync now**. Sync also runs automatically when the phone comes
+   online and after changes (with a quiet limit so it never loops or drains battery).
+
+Until sign-in is set up, the app behaves exactly like v1.1.0 — nothing changes.
+
 ## Data & privacy
 
 Notes, lists, drawings, images and voice memos live in the browser's IndexedDB
